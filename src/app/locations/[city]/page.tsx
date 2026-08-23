@@ -7,7 +7,6 @@ import {
   CtaSection,
   LinkList,
   PageHero,
-  StatBand,
 } from "@/components/sections/shared";
 import {
   ButtonLink,
@@ -21,7 +20,7 @@ import { photoForLocation } from "@/lib/photos";
 import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { services } from "@/lib/services";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return locations.map((location) => ({ city: location.slug }));
@@ -92,9 +91,17 @@ export default async function LocationPage({
         }
       />
 
-      <Section tone="dark" className="py-0 sm:py-0" id="proof" rail="Proof">
+      {/* LOW-activity break between the hero and the local detail below. */}
+      <Section tone="dark" id="proof" rail="Proof" className="py-24 sm:py-32">
         <Container>
-          <StatBand />
+          <Reveal>
+            <span className="block h-0.5 w-20 bg-accent" aria-hidden="true" />
+            <p className="display-quiet mt-10 max-w-4xl text-white">
+              A {location.city} business owner is talking to one broker with{" "}
+              {site.stats.lenders} lenders behind them, not to {site.stats.lenders}{" "}
+              lenders one at a time.
+            </p>
+          </Reveal>
         </Container>
       </Section>
 

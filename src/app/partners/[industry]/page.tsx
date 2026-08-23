@@ -3,7 +3,12 @@ import { ArrowRight, Check } from "lucide-react";
 
 import { Magnetic } from "@/components/atmosphere";
 import { Reveal } from "@/components/motion/reveal";
-import { FaqSection, LinkList, PageHero } from "@/components/sections/shared";
+import {
+  FaqSection,
+  LinkList,
+  PageHero,
+  PhotoPanel,
+} from "@/components/sections/shared";
 import { LeadSection } from "@/components/sections/lead-section";
 import {
   ButtonLink,
@@ -13,7 +18,7 @@ import {
   Section,
 } from "@/components/ui/primitives";
 import { industries, industryBySlug } from "@/lib/industries";
-import { photoForIndustry } from "@/lib/photos";
+import { photoForIndustry, photoForIndustryPanel } from "@/lib/photos";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -149,6 +154,17 @@ export default async function IndustryPage({
           </div>
         </Container>
       </Section>
+
+      {/* Third ground: full-bleed photography between the light sections. */}
+      <PhotoPanel
+        id="why"
+        rail="Why it works"
+        label={`For ${industry.audience}`}
+        title={industry.panel.title}
+        photo={photoForIndustryPanel(industry.slug)}
+        align="right"
+        body={<p>{industry.panel.body}</p>}
+      />
 
       <FaqSection
         faqs={industry.faqs}

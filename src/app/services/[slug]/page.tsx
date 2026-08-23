@@ -9,6 +9,7 @@ import {
   LinkList,
   NumberedList,
   PageHero,
+  PhotoPanel,
 } from "@/components/sections/shared";
 import { LeadSection } from "@/components/sections/lead-section";
 import {
@@ -18,7 +19,7 @@ import {
   Label,
   Section,
 } from "@/components/ui/primitives";
-import { photoForService } from "@/lib/photos";
+import { photoForService, photoForServicePanel } from "@/lib/photos";
 import { JsonLd, breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { serviceBySlug, services } from "@/lib/services";
@@ -138,6 +139,18 @@ export default async function ServicePage({
           </div>
         </Container>
       </Section>
+
+      {/* Third ground. Breaks the run of light sections and gives the page a
+          change of pace before the FAQ. */}
+      <PhotoPanel
+        id="why"
+        rail="Why it works"
+        label={service.eyebrow}
+        title={service.panel.title}
+        photo={photoForServicePanel(service.slug)}
+        align="right"
+        body={<p>{service.panel.body}</p>}
+      />
 
       <FaqSection faqs={service.faqs} />
 

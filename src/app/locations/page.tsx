@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Areas We Serve | Houston-Area Business Funding | GCS Funding",
   description:
-    "GCS Funding serves businesses across the Houston metro, including Cypress, Katy, The Woodlands, Sugar Land, and Spring, with customer financing, lines of credit, and card processing.",
+    "GCS Funding serves businesses across the Houston metro from Cypress, Texas, with point-of-sale customer financing, business lines of credit, equipment financing, and compliant card processing.",
   path: "/locations",
 });
 
@@ -27,7 +27,7 @@ export default function LocationsPage() {
         trail={trail}
         label="Greater Houston"
         title="Where we work"
-        intro="GCS Funding has operated out of Cypress, Texas since 2003. We work with businesses throughout the Houston metro, and the pages below cover what funding looks like in each market."
+        intro="GCS Funding has operated out of Cypress, Texas since 2003. We work with businesses throughout the Houston metro and nationally, and the pages below cover what funding looks like in the markets closest to us."
         photo={photos.houstonNight}
       />
 
@@ -36,7 +36,7 @@ export default function LocationsPage() {
           <div className="grid gap-14 lg:grid-cols-[30rem_1fr] lg:gap-24">
             <Heading
               label="Areas we serve"
-              title="Six markets, six different funding conversations"
+              title="Three markets, three different funding conversations"
               className="lg:sticky lg:top-32 lg:self-start"
             />
             <LinkList

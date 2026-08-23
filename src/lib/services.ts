@@ -24,6 +24,12 @@ export type Service = {
   highlights: { label: string; value: string }[];
   features: { title: string; body: string }[];
   qualifications?: string[];
+  /**
+   * Copy for the full-bleed photo panel partway down the page. Restates the
+   * single most persuasive fact about this service in one breath, so the page
+   * has a third ground and a change of pace between two dense sections.
+   */
+  panel: { title: string; body: string };
   faqs: { q: string; a: string }[];
 };
 
@@ -72,6 +78,11 @@ export const services: Service[] = [
         body: "Merchant discount rates are structured to protect your margin, because a financing program that eats the profit on every ticket is not a program worth running.",
       },
     ],
+    panel: {
+      title:
+        "Ten seconds is shorter than the silence after you say the price.",
+      body: "That silence is where the job dies. One soft-pull application returns live offers from every credit tier at once, so the answer arrives before the customer has time to talk themselves out of it, and your business is paid in full within 24 hours either way.",
+    },
     faqs: [
       {
         q: "What credit scores can you approve for customer financing?",
@@ -138,6 +149,11 @@ export const services: Service[] = [
       "Basic details about you and your business",
       "Bank connection, or your three most recent bank statements",
     ],
+    panel: {
+      title:
+        "An open line you have not touched costs you nothing.",
+      body: "No fee to open, no fee to maintain, no closure fee. Which means the right time to arrange a line is a quiet month, not the week the roof goes or the receivable slips, because approval takes as little as 20 minutes but only if you have already asked.",
+    },
     faqs: [
       {
         q: "How large a business line of credit can I get?",
@@ -193,6 +209,11 @@ export const services: Service[] = [
         body: "Startups, thin time in business, bankruptcies, tax liens, judgments, repossessions, and slow pays. These programs usually ask for a little more down, but they keep the payment affordable and get the equipment working. We say yes where others have said no.",
       },
     ],
+    panel: {
+      title:
+        "A bank underwrites your history. We underwrite the truck.",
+      body: "Bankruptcies, tax liens, judgments, repossessions, slow pays, and startups with no time in business are not the exception here, they are a substantial part of what we place. New or used, dealer, private seller, or auction, with approvals back in 3 to 4 hours.",
+    },
     faqs: [
       {
         q: "Can I finance a commercial truck with bad credit?",
@@ -248,6 +269,11 @@ export const services: Service[] = [
         body: "Fully integrated terminals, virtual terminals, and gateways from Dejavoo and iPOS Pay, covering mobile 4G, WiFi, Bluetooth, contactless, QR codes, EMV, NFC, and Android POS for retail, restaurant, and service businesses.",
       },
     ],
+    panel: {
+      title:
+        "Every swipe is a cost you agreed to years ago and never looked at again.",
+      body: "A compliant surcharge program moves that cost to the cardholder who chose to pay by credit, and you receive 100% of the sale. Registered with the card brands, disclosed with proper signage, and processed as a single transaction, which is what keeps it legal.",
+    },
     faqs: [
       {
         q: "Is credit card surcharging legal in Texas?",
@@ -303,6 +329,11 @@ export const services: Service[] = [
         body: "APRs well below what banks and credit card lenders charge, which can save thousands compared to carrying a card balance.",
       },
     ],
+    panel: {
+      title:
+        "Checking a rate should not cost you anything, including your credit score.",
+      body: "Compare offers from as many as 20 lenders in minutes on a soft pull, with fixed rates from one to five years and no prepayment penalty. The only hard inquiry happens after somebody has decided what they actually want.",
+    },
     faqs: [
       {
         q: "Will checking my personal loan rate affect my credit score?",

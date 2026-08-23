@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 
+import { Analytics } from "@/components/analytics";
 import { Cursor, ScrollRail } from "@/components/atmosphere";
 import { BrandLoader } from "@/components/brand-loader";
 import { NavProgress } from "@/components/nav-progress";
@@ -42,7 +43,11 @@ export const metadata: Metadata = {
   authors: [{ name: site.legalName, url: SITE_URL }],
   creator: site.legalName,
   publisher: site.legalName,
-  formatDetection: { telephone: false },
+  /*
+   * telephone detection is deliberately left ON. Disabling it stops mobile
+   * browsers turning the number into a tap-to-call link, which on a business
+   * whose conversion is a phone call is a straight loss of calls.
+   */
   icons: { icon: "/icon.svg", apple: "/brand/gcs-logo.png" },
   robots: {
     index: true,
@@ -96,6 +101,7 @@ export default function RootLayout({
 
         <SiteFooter />
         <StickyCta />
+        <Analytics />
       </body>
     </html>
   );

@@ -105,6 +105,22 @@
     font-size: clamp(1.6rem, 4.2vw, 3.6rem);
   }
 
+  /*
+   * The third heading treatment, and the only one that uses the body typeface
+   * at display size. Light weight, open tracking, generous leading: it reads as
+   * a spoken sentence rather than a headline, which is what the LOW-activity
+   * statement sections and pull quotes need. Deliberately the opposite of
+   * .display in every axis so the two never look like one scale.
+   */
+  .display-quiet {
+    overflow-wrap: break-word;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 1.16;
+    font-size: clamp(1.65rem, 4vw, 3.15rem);
+  }
+
   /* Hairline rules replace card borders and shadows throughout. */
   .hairline { border-color: var(--color-hairline); }
   .hairline-dark { border-color: rgb(255 255 255 / 0.1); }
@@ -114,6 +130,29 @@
     background:
       linear-gradient(to top, rgb(8 9 11 / 0.96) 0%, rgb(8 9 11 / 0.72) 38%, rgb(8 9 11 / 0.5) 100%),
       linear-gradient(to right, rgb(8 9 11 / 0.85) 0%, rgb(8 9 11 / 0.25) 65%);
+  }
+
+  /*
+   * Panel scrims.
+   *
+   * Lighter than the hero scrim, because a full-bleed panel exists to show the
+   * photograph: darkened to hero levels it reads as a black rectangle and the
+   * image may as well not be there. The directional half follows the copy, so a
+   * right-aligned panel darkens the right rather than the empty left.
+   */
+  /* The directional half holds most of its density across the text column,
+     then falls away fast, so the copy never crosses onto a bright part of the
+     photograph while the far side of the frame stays clearly visible. */
+  .scrim-panel {
+    background:
+      linear-gradient(to top, rgb(8 9 11 / 0.74) 0%, rgb(8 9 11 / 0.5) 60%, rgb(8 9 11 / 0.42) 100%),
+      linear-gradient(to right, rgb(8 9 11 / 0.82) 0%, rgb(8 9 11 / 0.7) 46%, rgb(8 9 11 / 0.08) 86%);
+  }
+
+  .scrim-panel-right {
+    background:
+      linear-gradient(to top, rgb(8 9 11 / 0.74) 0%, rgb(8 9 11 / 0.5) 60%, rgb(8 9 11 / 0.42) 100%),
+      linear-gradient(to left, rgb(8 9 11 / 0.82) 0%, rgb(8 9 11 / 0.7) 46%, rgb(8 9 11 / 0.08) 86%);
   }
 }
 
@@ -134,11 +173,100 @@
    Desktop pointer devices only; never shown on touch or for reduced motion. */
 @media (hover: hover) and (pointer: fine) {
   .cursor-host { cursor: none; }
+
+  /* Links and buttons keep the custom cursor: they are large targets and the
+     ring growing over them is the point of the effect. */
   .cursor-host a,
   .cursor-host button,
+  .cursor-host [role="button"] { cursor: none; }
+
+  /*
+   * Form controls get the native cursor back. The main action on this site is
+   * completing an enquiry form, and a text field with no caret and no I-beam
+   * feels broken rather than crafted. The slider gets a grab cursor so dragging
+   * reads as draggable.
+   */
   .cursor-host input,
   .cursor-host textarea,
-  .cursor-host [role="button"] { cursor: none; }
+  .cursor-host select,
+  .cursor-host label { cursor: auto; }
+
+  .cursor-host input[type="text"],
+  .cursor-host input[type="email"],
+  .cursor-host input[type="tel"],
+  .cursor-host input[type="number"],
+  .cursor-host textarea { cursor: text; }
+
+  .cursor-host input[type="range"] { cursor: grab; }
+  .cursor-host input[type="range"]:active { cursor: grabbing; }
+  .cursor-host input[type="checkbox"],
+  .cursor-host input[type="radio"],
+  .cursor-host select { cursor: pointer; }
+}
+
+/* --- Range sliders ------------------------------------------------------
+   Native range inputs look like a browser default, which undoes the rest of the
+   design the moment one appears. The track is filled to the thumb via a
+   --progress custom property set inline by the component. */
+.range-accent {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0%,
+    var(--color-accent) var(--progress, 50%),
+    rgb(255 255 255 / 0.18) var(--progress, 50%),
+    rgb(255 255 255 / 0.18) 100%
+  );
+  outline: none;
+}
+
+.range-accent::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-void);
+  border-radius: 999px;
+  background: var(--color-accent);
+  transition: transform 160ms var(--ease-out-expo);
+}
+
+.range-accent:hover::-webkit-slider-thumb,
+.range-accent:focus-visible::-webkit-slider-thumb { transform: scale(1.18); }
+
+.range-accent::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-void);
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.range-accent::-moz-range-track { height: 2px; background: transparent; }
+
+/* Light-ground variant for the resources calculators. */
+.range-accent-light {
+  background: linear-gradient(
+    to right,
+    var(--color-accent-deep) 0%,
+    var(--color-accent-deep) var(--progress, 50%),
+    var(--color-hairline) var(--progress, 50%),
+    var(--color-hairline) 100%
+  );
+}
+
+.range-accent-light::-webkit-slider-thumb {
+  border-color: var(--color-paper);
+  background: var(--color-accent-deep);
+}
+
+.range-accent-light::-moz-range-thumb {
+  border-color: var(--color-paper);
+  background: var(--color-accent-deep);
 }
 
 /* --- Intro loader ------------------------------------------------------- */

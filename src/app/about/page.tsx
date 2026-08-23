@@ -6,8 +6,7 @@ import {
   CtaSection,
   NumberedList,
   PageHero,
-  SplitFeature,
-  StatBand,
+  PhotoPanel,
 } from "@/components/sections/shared";
 import {
   ButtonLink,
@@ -74,9 +73,18 @@ export default function AboutPage() {
         photo={photos.houstonTower}
       />
 
-      <Section tone="dark" className="py-0 sm:py-0" id="proof" rail="Proof">
+      {/* The proof, said rather than counted. A row of animated numbers is the
+          pattern this design exists to avoid. */}
+      <Section tone="dark" id="proof" rail="Proof" className="py-24 sm:py-32">
         <Container>
-          <StatBand />
+          <Reveal>
+            <span className="block h-0.5 w-20 bg-accent" aria-hidden="true" />
+            <p className="display-quiet mt-10 max-w-4xl text-white">
+              Twenty-two years, more than {site.stats.lenders} national lenders,
+              and over {site.stats.merchants.toLocaleString()} merchants who have
+              trusted us with the money side of their business.
+            </p>
+          </Reveal>
         </Container>
       </Section>
 
@@ -120,21 +128,49 @@ export default function AboutPage() {
               </Reveal>
 
               {/*
-                NEEDS_SCOTT: replace with Scott's real bio, headshot, credentials,
-                and a specific track record figure. A named, photographed expert is
-                the single strongest E-E-A-T signal available on a lending site.
+                NEEDS_SCOTT: drop a headshot at /public/brand/scott-reed.jpg and
+                fill in the bio, title and credentials below. The layout is built
+                around a real portrait rather than waiting on one: Google treats
+                lending as a Your Money or Your Life topic and weighs demonstrated
+                expertise heavily, so a named broker with a face and a history
+                outranks an anonymous company page.
               */}
               <Reveal delay={0.1}>
-                <div className="mt-14 border-l-2 border-accent bg-paper p-8 sm:p-10">
-                  <p className="label text-accent-ink">Reserved for Scott</p>
-                  <p className="mt-5 leading-relaxed text-ink-soft">
-                    This block is built to hold Scott Reed&apos;s photograph, bio,
-                    years in the industry, and a concrete track record. Google treats
-                    lending as a &ldquo;Your Money or Your Life&rdquo; topic and weighs
-                    demonstrated expertise heavily, so a named broker with a face and a
-                    history outranks an anonymous company page. It is ready the moment
-                    we have the details.
-                  </p>
+                <div
+                  id="scott-reed"
+                  className="mt-16 grid gap-8 border-t hairline pt-12 sm:grid-cols-[13rem_1fr] sm:gap-10"
+                >
+                  {/* Portrait slot. Replace the placeholder block with an
+                      <Image /> the moment the headshot arrives. */}
+                  <div className="relative aspect-4/5 overflow-hidden bg-graphite">
+                    <div className="grain absolute inset-0" aria-hidden="true" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+                      <span className="label text-steel">Portrait</span>
+                      <span className="mt-3 text-xs leading-relaxed text-steel">
+                        Reserved for Scott&apos;s headshot
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="label text-accent-ink">The broker</p>
+                    <h3 className="display-sm mt-5 text-ink">Scott Reed</h3>
+                    <p className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                      Founder, GCS Funding
+                    </p>
+                    <p className="mt-7 leading-relaxed text-ink-soft">
+                      Scott founded GCS Funding in {site.founded} and has spent the
+                      years since building the lender relationships that decide
+                      whether a difficult file gets funded or gets handed back. This
+                      section is built to carry his bio, his years in the industry,
+                      his licences and registrations, and a concrete track record.
+                    </p>
+                    <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+                      Needed from Scott: a headshot, his exact title, any lending
+                      licences or industry association memberships, and one or two
+                      specific numbers he is comfortable publishing.
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -142,23 +178,26 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <Section tone="paper" id="how-we-work" rail="How we work">
+      {/* Third ground: full-bleed photography carrying its own copy, so the
+          page is not two flat colours from top to bottom. */}
+      <PhotoPanel
+        id="how-we-work"
+        rail="How we work"
+        label="What we believe"
+        title="Four things we believe about getting a deal done"
+        photo={photos.houstonNight}
+        align="right"
+        body={
+          <p>
+            Twenty years of placing files teaches you which parts of this
+            business are negotiable and which are not. These four are not.
+          </p>
+        }
+      />
+
+      <Section tone="paper" id="principles" rail="Principles">
         <Container>
-          <SplitFeature
-            flip
-            label="What we believe"
-            title="Four things we believe about getting a deal done"
-            photo={photos.houstonNight}
-            body={
-              <p>
-                Twenty years of placing files teaches you which parts of this business
-                are negotiable and which are not. These four are not.
-              </p>
-            }
-          />
-          <div className="mt-20">
-            <NumberedList items={PRINCIPLES} />
-          </div>
+          <NumberedList items={PRINCIPLES} />
         </Container>
       </Section>
 

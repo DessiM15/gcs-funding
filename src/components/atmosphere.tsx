@@ -9,6 +9,7 @@ import { useReducedMotion } from "motion/react";
  * never when the visitor has asked for reduced motion.
  */
 export function Cursor() {
+  const host = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -32,10 +33,23 @@ export function Cursor() {
       x = event.clientX;
       y = event.clientY;
 
-      const interactive = (event.target as HTMLElement)?.closest?.(
-        'a, button, input, textarea, [role="button"]',
+      const target = event.target as HTMLElement;
+
+      /*
+       * Over a form control the native cursor is restored by CSS, so the custom
+       * one has to get out of the way or the visitor sees two cursors while
+       * typing. Filling in the enquiry form is the main action on this site and
+       * it has to feel ordinary and precise, not decorated.
+       */
+      const overField = Boolean(
+        target?.closest?.("input, textarea, select, label"),
       );
-      ring.current?.toggleAttribute("data-active", Boolean(interactive));
+      host.current?.toggleAttribute("data-hidden", overField);
+
+      const interactive = !overField && Boolean(
+        target?.closest?.('a, button, [role="button"]'),
+      );
+      ring.current?.toggleAttribute("data-active", interactive);
     };
 
     // The ring lags the dot slightly, which is what makes it feel physical.
@@ -60,7 +74,11 @@ export function Cursor() {
   if (!enabled) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[95]">
+    <div
+      ref={host}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[95] transition-opacity duration-150 data-hidden:opacity-0"
+    >
       <div
         ref={dot}
         className="absolute -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-accent"

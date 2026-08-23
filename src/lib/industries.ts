@@ -27,6 +27,12 @@ export type Industry = {
   typicalTicket: string;
   /** What financing unlocks, in their language. */
   outcomes: string[];
+  /**
+   * Copy for the full-bleed photo panel partway down the page. One idea, in
+   * this industry's language, so the page changes pace and ground rather than
+   * running light section into light section.
+   */
+  panel: { title: string; body: string };
   faqs: { q: string; a: string }[];
 };
 
@@ -52,6 +58,11 @@ export const industries: Industry[] = [
       "Approve homeowners with credit that a single prime lender would decline outright",
       "Keep the deposit schedule intact -- you are paid directly, within 24 hours of funding",
     ],
+    panel: {
+      title:
+        "Nobody writes a check for a pool.",
+      body: "They finance it, or they postpone it another year. Presenting a monthly payment inside the proposal keeps the spa, the tanning ledge and the hardscape in scope instead of watching the build shrink to a base package on the driveway.",
+    },
     faqs: [
       {
         q: "How much can a homeowner finance for a pool?",
@@ -88,6 +99,11 @@ export const industries: Industry[] = [
       "Sell the higher-SEER system on payment difference instead of sticker difference",
       "Capture the emergency call instead of losing it to whoever answers next",
     ],
+    panel: {
+      title:
+        "A failed system is an emergency for the homeowner and a discount for you.",
+      body: "When the unit dies in August nobody has planned for the expense, so the conversation collapses to whatever the cheapest repair is. A payment option keeps the full system replacement on the table on the day they are most ready to say yes.",
+    },
     faqs: [
       {
         q: "Can my technicians offer financing in the field?",
@@ -124,6 +140,11 @@ export const industries: Industry[] = [
       "Sell the upgrade -- impact-resistant shingle, full decking -- on monthly difference",
       "Approve storm-season homeowners fast, while they are still deciding",
     ],
+    panel: {
+      title:
+        "The insurance check rarely covers the whole roof.",
+      body: "Deductibles, depreciation and upgrades all land on the homeowner, and that gap is where signed jobs quietly disappear. Financing covers the difference so the job proceeds at the scope you actually quoted.",
+    },
     faqs: [
       {
         q: "Can financing cover an insurance deductible or claim shortfall?",
@@ -160,6 +181,11 @@ export const industries: Industry[] = [
       "Sell phase two while you are still standing in phase one",
       "Get paid directly within 24 hours rather than financing the job yourself",
     ],
+    panel: {
+      title:
+        "Scope creep in reverse is what kills a remodel.",
+      body: "The client wants the island, the appliances and the flooring, then the estimate arrives and three of them get cut. Financing the project moves the discussion to a monthly number and the original scope tends to survive it.",
+    },
     faqs: [
       {
         q: "How large a remodel can be financed?",
@@ -196,6 +222,11 @@ export const industries: Industry[] = [
       "Let patients apply privately from their own phone, which matters in this category",
       "Fill the calendar without discounting your price list to do it",
     ],
+    panel: {
+      title:
+        "Elective means optional, and optional means price sensitive.",
+      body: "A patient who wants the treatment and hesitates on the total is not a lost patient, they are an unfinanced one. Offering a payment at the consultation converts the interest you have already generated instead of paying to generate more.",
+    },
     faqs: [
       {
         q: "Which practices can offer patient financing?",
@@ -232,6 +263,11 @@ export const industries: Industry[] = [
       "Approve patients across every credit tier from one soft-pull application",
       "Collect in full within 24 hours instead of running in-house payment plans",
     ],
+    panel: {
+      title:
+        "Treatment plans get accepted at the front desk, not in the chair.",
+      body: "The clinical case is made, the patient agrees, and then the estimate goes home to be thought about. Presenting financing at the point of treatment planning is what turns an agreed plan into scheduled work.",
+    },
     faqs: [
       {
         q: "Can this replace our in-house payment plans?",
@@ -268,6 +304,11 @@ export const industries: Industry[] = [
       "Serve auto sales, repair, motorcycle, and boating customers on one platform",
       "Approve down to a 500 FICO, which fits this customer base far better than a bank",
     ],
+    panel: {
+      title:
+        "A repair someone cannot pay for today becomes a car that leaves on a tow truck.",
+      body: "Approvals run down to a 500 FICO on a soft pull, which matters in a business where the customer is already having a bad day and did not budget for any of it. You are paid in full within 24 hours regardless.",
+    },
     faqs: [
       {
         q: "Is there a minimum repair amount to finance?",
@@ -304,6 +345,11 @@ export const industries: Industry[] = [
       "Book work in the shoulder season when cash is tighter for homeowners",
       "Get paid directly within 24 hours of the customer's funding",
     ],
+    panel: {
+      title:
+        "An outdoor living project is a want, not a need, and wants lose to totals.",
+      body: "Kitchens, pergolas, hardscape and lighting are exactly the line items that get deferred when the number lands all at once. A monthly payment keeps the design intact instead of value-engineering it down to sod and a patio.",
+    },
     faqs: [
       {
         q: "What outdoor projects can be financed?",

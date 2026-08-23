@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonClass } from "@/components/ui/primitives";
+import { createSettleTracker } from "@/lib/analytics";
 import { formatCurrency } from "@/lib/utils";
 
 /** Shared slider control. */
@@ -42,7 +43,12 @@ function Slider({
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         aria-label={label}
-        className="mt-3 h-1.5 w-full cursor-pointer appearance-none bg-hairline accent-[var(--color-accent)]"
+        style={
+          {
+            "--progress": `${((value - min) / (max - min)) * 100}%`,
+          } as React.CSSProperties
+        }
+        className="range-accent range-accent-light mt-4"
       />
       {hint ? <p className="mt-2 text-xs text-ink-soft">{hint}</p> : null}
     </div>
@@ -59,14 +65,18 @@ function ResultCard({
   caption: string;
 }) {
   return (
-    <div className="border border-hairline bg-gradient-to-br from-brand-50 to-azure-50 p-8 text-center">
-      <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent-ink">
-        {headline}
-      </p>
-      <p className="mt-3 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+    /*
+     * Near-black block rather than the tinted card this used to be. The old
+     * gradient pointed at brand-50 and azure-50, colours that were dropped from
+     * the theme, so it had been rendering as flat white.
+     */
+    <div className="grain relative isolate bg-void p-9">
+      <span className="block h-0.5 w-14 bg-accent" aria-hidden="true" />
+      <p className="label mt-6 text-steel">{headline}</p>
+      <p className="mt-4 font-display text-[clamp(2.5rem,6vw,3.5rem)] font-extrabold leading-none tabular-nums tracking-[-0.05em] text-accent">
         {value}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">{caption}</p>
+      <p className="mt-5 text-sm leading-relaxed text-mist">{caption}</p>
     </div>
   );
 }
@@ -83,6 +93,9 @@ export function SurchargeCalculator() {
   const [volume, setVolume] = useState(45_000);
   const [rate, setRate] = useState(3.1);
   const [creditShare, setCreditShare] = useState(70);
+
+  // One event per interaction, not one per pixel of drag.
+  const trackUse = useMemo(() => createSettleTracker("calculator_use"), []);
 
   const { monthly, annual } = useMemo(() => {
     const currentMonthlyCost = volume * (rate / 100);
@@ -101,7 +114,10 @@ export function SurchargeCalculator() {
           min={5_000}
           max={200_000}
           step={1_000}
-          onChange={setVolume}
+          onChange={(next) => {
+            setVolume(next);
+            trackUse({ calculator: "surcharge", volume: next });
+          }}
           format={formatCurrency}
           hint="Total credit and debit processed each month."
         />
@@ -111,7 +127,10 @@ export function SurchargeCalculator() {
           min={1.5}
           max={4.5}
           step={0.05}
-          onChange={setRate}
+          onChange={(next) => {
+            setRate(next);
+            trackUse({ calculator: "surcharge", rate: next });
+          }}
           format={(value) => `${value.toFixed(2)}%`}
           hint="Total fees divided by total volume on your statement, not the quoted rate."
         />
@@ -121,7 +140,10 @@ export function SurchargeCalculator() {
           min={30}
           max={100}
           step={5}
-          onChange={setCreditShare}
+          onChange={(next) => {
+            setCreditShare(next);
+            trackUse({ calculator: "surcharge", creditShare: next });
+          }}
           format={(value) => `${value}%`}
           hint="Debit transactions cannot be surcharged, so only credit volume counts."
         />
@@ -172,6 +194,8 @@ export function FinancingImpactCalculator() {
   const [closeUplift, setCloseUplift] = useState(8);
   const [ticketUplift, setTicketUplift] = useState(15);
 
+  const trackUse = useMemo(() => createSettleTracker("calculator_use"), []);
+
   const { current, projected, gain } = useMemo(() => {
     const current = quotes * (closeRate / 100) * ticket;
     const newCloseRate = Math.min(100, closeRate + closeUplift);
@@ -189,7 +213,10 @@ export function FinancingImpactCalculator() {
           min={5}
           max={200}
           step={5}
-          onChange={setQuotes}
+          onChange={(next) => {
+            setQuotes(next);
+            trackUse({ calculator: "financing_impact", quotes: next });
+          }}
           format={(value) => String(value)}
         />
         <Slider
@@ -198,7 +225,10 @@ export function FinancingImpactCalculator() {
           min={1_000}
           max={100_000}
           step={500}
-          onChange={setTicket}
+          onChange={(next) => {
+            setTicket(next);
+            trackUse({ calculator: "financing_impact", ticket: next });
+          }}
           format={formatCurrency}
         />
         <Slider
@@ -207,7 +237,10 @@ export function FinancingImpactCalculator() {
           min={5}
           max={80}
           step={1}
-          onChange={setCloseRate}
+          onChange={(next) => {
+            setCloseRate(next);
+            trackUse({ calculator: "financing_impact", closeRate: next });
+          }}
           format={(value) => `${value}%`}
         />
         <Slider
@@ -216,7 +249,10 @@ export function FinancingImpactCalculator() {
           min={0}
           max={25}
           step={1}
-          onChange={setCloseUplift}
+          onChange={(next) => {
+            setCloseUplift(next);
+            trackUse({ calculator: "financing_impact", closeUplift: next });
+          }}
           format={(value) => `+${value} pts`}
           hint="Deals lost purely to price that a monthly payment recovers."
         />
@@ -226,7 +262,10 @@ export function FinancingImpactCalculator() {
           min={0}
           max={50}
           step={1}
-          onChange={setTicketUplift}
+          onChange={(next) => {
+            setTicketUplift(next);
+            trackUse({ calculator: "financing_impact", ticketUplift: next });
+          }}
           format={(value) => `+${value}%`}
           hint="Buyers evaluating a payment tend to keep the upgrades in scope."
         />

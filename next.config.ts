@@ -24,6 +24,16 @@ const legacyRedirects = [
   { source: "/dmca", destination: "/terms-of-use" },
   { source: "/california-consumer-privacy-act-ccpa", destination: "/privacy-policy" },
   { source: "/particle", destination: "/" },
+
+  /*
+   * City pages parked during the build. All three sit inside the Houston metro,
+   * so the Houston page is the closest relevant destination rather than a bulk
+   * redirect to the homepage, which Google treats as a soft 404. See
+   * `archivedLocations` in src/lib/locations.ts to restore any of them.
+   */
+  { source: "/locations/the-woodlands", destination: "/locations/houston" },
+  { source: "/locations/sugar-land", destination: "/locations/houston" },
+  { source: "/locations/spring", destination: "/locations/houston" },
 ].filter((entry) => entry.source !== entry.destination);
 
 const nextConfig: NextConfig = {

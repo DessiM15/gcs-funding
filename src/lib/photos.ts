@@ -66,13 +66,38 @@ const LOCATION_PHOTOS: Record<string, Photo> = {
   houston: photos.houstonNight,
   cypress: photos.poolDusk,
   katy: photos.kitchen,
-  "the-woodlands": photos.dental,
-  "sugar-land": photos.cardReader,
-  spring: photos.truckNight,
+};
+
+/**
+ * Second photograph per page, used by the full-bleed panel partway down.
+ * Deliberately never the same frame as that page's hero: repeating one image
+ * on a single page is the tell that a template is doing the work.
+ */
+const SERVICE_PANEL_PHOTOS: Record<string, Photo> = {
+  "consumer-financing": photos.poolDusk,
+  "business-line-of-credit": photos.cardReader,
+  "equipment-financing": photos.houstonNight,
+  "credit-card-processing": photos.houstonTower,
+  "personal-loans": photos.kitchen,
+};
+
+const INDUSTRY_PANEL_PHOTOS: Record<string, Photo> = {
+  "pool-companies": photos.kitchen,
+  "hvac-contractors": photos.kitchen,
+  "roofing-companies": photos.houstonTower,
+  "home-remodeling": photos.poolDusk,
+  "medical-and-med-spa": photos.houstonTower,
+  "dental-practices": photos.houstonNight,
+  "auto-repair-and-sales": photos.cardReader,
+  "landscaping-and-outdoor-living": photos.kitchen,
 };
 
 export const photoForService = (slug: string) =>
   SERVICE_PHOTOS[slug] ?? photos.houstonNight;
+export const photoForServicePanel = (slug: string) =>
+  SERVICE_PANEL_PHOTOS[slug] ?? photos.houstonTower;
+export const photoForIndustryPanel = (slug: string) =>
+  INDUSTRY_PANEL_PHOTOS[slug] ?? photos.houstonTower;
 export const photoForIndustry = (slug: string) =>
   INDUSTRY_PHOTOS[slug] ?? photos.houstonNight;
 export const photoForLocation = (slug: string) =>

@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Phone, Plus } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { buttonClass } from "@/components/ui/primitives";
 import { navGroups } from "@/lib/nav";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -117,6 +118,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-4">
+          {/* Off by default per client direction. Flip `showPhoneInHeader` in
+              src/lib/site.ts and the number appears here, in the mobile drawer,
+              and on the mobile sticky bar. */}
+          {site.showPhoneInHeader ? (
+            <a
+              href={`tel:${site.phoneRaw}`}
+              className="label hidden items-center gap-2.5 text-white/75 transition-colors hover:text-accent xl:inline-flex"
+            >
+              <Phone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              {site.phone}
+            </a>
+          ) : null}
+
           <Link
             href="/contact"
             className={buttonClass({
@@ -174,6 +188,20 @@ export function SiteHeader() {
           >
             Get Started
           </Link>
+
+          {site.showPhoneInHeader ? (
+            <a
+              href={`tel:${site.phoneRaw}`}
+              className={buttonClass({
+                variant: "outlineLight",
+                size: "lg",
+                className: "mt-3 w-full",
+              })}
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {site.phone}
+            </a>
+          ) : null}
         </div>
       ) : null}
     </header>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { LEAD_PATHS, type LeadPath } from "@/lib/lead-schema";
 import { Button, buttonClass } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
@@ -118,17 +119,38 @@ export function LeadForm({
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
+  /*
+   * form_start fires once per mount, on the first real interaction rather than
+   * on render. Counting renders would make the start-to-completion rate
+   * meaningless, since the form sits inline on most pages and is "seen" by
+   * everyone who scrolls.
+   */
+  const started = useRef(false);
+  const markStarted = (detail: Record<string, string> = {}) => {
+    if (started.current) return;
+    started.current = true;
+    track("form_start", detail);
+  };
+
   const path = values.path as LeadPath | "";
   const fields = path ? PATH_FIELDS[path] : [];
 
   const set = (name: string, value: string | boolean) => {
+    markStarted({ field: name });
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: [] }));
   };
 
+  /** Advances a step and records which one, so drop-off is visible per step. */
+  const goToStep = (next: number) => {
+    setStep(next);
+    track("form_step", { step: next, path: values.path || "unset" });
+  };
+
   const choosePath = (next: LeadPath) => {
+    markStarted({ field: "path" });
     set("path", next);
-    setStep(1);
+    goToStep(1);
   };
 
   const qualifiersComplete = fields
@@ -153,12 +175,22 @@ export function LeadForm({
         setErrors(data.issues ?? {});
         setFormError(data.error ?? "Something went wrong. Please try again.");
         // Send the visitor back to the step that actually holds the problem.
+        track("form_error", {
+          reason: "validation",
+          path: values.path || "unset",
+        });
         if (data.issues && fields.some((f) => data.issues[f.name])) setStep(1);
         return;
       }
 
+      track("generate_lead", {
+        path: values.path || "unset",
+        industry: typeof values.industry === "string" ? values.industry : "",
+      });
+
       router.push("/thank-you");
     } catch {
+      track("form_error", { reason: "network", path: values.path || "unset" });
       setFormError(
         "We could not reach the server. Please try again, or email info@gcsfunding.com.",
       );
@@ -257,7 +289,7 @@ export function LeadForm({
                 <Button
                   type="button"
                   variant="bare"
-                  onClick={() => setStep(0)}
+                  onClick={() => goToStep(0)}
                   className="px-4"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back
@@ -265,7 +297,7 @@ export function LeadForm({
                 <Button
                   type="button"
                   variant="accent"
-                  onClick={() => setStep(2)}
+                  onClick={() => goToStep(2)}
                   disabled={!qualifiersComplete}
                   className="flex-1"
                 >
@@ -378,7 +410,7 @@ export function LeadForm({
                 <Button
                   type="button"
                   variant="bare"
-                  onClick={() => setStep(1)}
+                  onClick={() => goToStep(1)}
                   className="px-4"
                 >
                   <ArrowLeft className="h-4 w-4" /> Back

@@ -1,25 +1,26 @@
 import { ArrowRight } from "lucide-react";
 
 import { Magnetic } from "@/components/atmosphere";
-import { Reveal } from "@/components/motion/reveal";
+import { HeroPaymentEstimator } from "@/components/hero-payment";
 import { LeadSection } from "@/components/sections/lead-section";
 import {
+  FaqSection,
+  IndexGrid,
   LinkList,
-  NumberedList,
   PageHero,
-  SplitFeature,
-  StatBand,
+  PhotoPanel,
+  PullQuote,
+  StatementSection,
 } from "@/components/sections/shared";
 import {
   ButtonLink,
   Container,
   Heading,
-  Label,
   Section,
 } from "@/components/ui/primitives";
 import { industries } from "@/lib/industries";
 import { photos } from "@/lib/photos";
-import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -31,30 +32,63 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
+/**
+ * The four mechanics of the partner program, short enough to sit over a
+ * photograph without the panel turning into a wall of text.
+ */
 const STEPS = [
+  "Your customer applies on any device, in under a minute, with no paperwork.",
+  "A soft credit pull returns live offers from 20+ lenders in about ten seconds.",
+  "They pick a monthly payment instead of staring at the total.",
+  "Your business is paid in full within 24 hours. You never carry the balance.",
+];
+
+/**
+ * Homepage FAQ.
+ *
+ * Answer-first: the direct answer is the first sentence of every entry, because
+ * that is the sentence AI Overviews and chat assistants lift and attribute.
+ * Deliberately the general, top-of-funnel questions; the service pages carry
+ * the deeper product-specific sets.
+ */
+const FAQS = [
   {
-    title: "One application",
-    body: "Your customer applies on any device, in under a minute, without paper and without leaving your business.",
+    q: "What does it cost a business to offer customer financing?",
+    a: "There are no setup fees, no application fees, no monthly fees, and no equipment to buy or lease. Businesses pay a discount fee only on transactions that actually fund, quoted against the promotional terms you want to offer your customers. If nobody finances anything in a given month, the program costs you nothing.",
   },
   {
-    title: "Live offers in ten seconds",
-    body: "A soft credit pull returns real offers from our lender network, with no effect on their score.",
+    q: "What credit score do customers need to qualify?",
+    a: "Approvals run from roughly a 500 FICO up to 800. Because one application reaches every credit tier at the same time, a customer who would be declined outright by a single prime lender still receives offers from a subprime lender in the same ten seconds. That is the practical difference between a broker with 20 lenders and a single lender relationship.",
   },
   {
-    title: "They choose the payment",
-    body: "The conversation moves off the total and onto the monthly number, which is the one they were evaluating all along.",
+    q: "How does a soft credit pull differ from a hard pull?",
+    a: "A soft pull shows your customer real offers without affecting their credit score, and a hard pull only happens after they choose the offer they want. This matters more than it sounds: the fear of a credit hit is the single most common reason a customer refuses to apply at the counter at all.",
   },
   {
-    title: "You are paid in 24 hours",
-    body: "Funds are issued directly to your business. You never carry the balance and never chase the collection.",
+    q: "How fast does the business get paid?",
+    a: "Within 24 hours, paid directly to your business. You are not waiting on the customer's payment schedule and you never carry the balance or chase the collection, so a financed ticket reaches your bank account on effectively the same timeline as a cash sale.",
+  },
+  {
+    q: "Is credit card surcharging legal in Texas?",
+    a: "Yes, when it is run to the rules. The merchant must be registered with the card brands, must disclose the fee with proper signage at the point of sale or on the site, the fee must not exceed the cap and must never profit the merchant, and it has to be processed together with the sale as a single transaction. Debit cards can never be surcharged regardless of state.",
+  },
+  {
+    q: "Is there equipment to install or software to integrate?",
+    a: "No. The financing application runs in a browser on any device your customer already has, so there is nothing to install, nothing to integrate, and no change to how you take payment today. Merchants who also move their card processing to us receive PCI-DSS compliant terminals as part of that program.",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd schemas={[breadcrumbSchema([{ name: "Home", path: "/" }])]} />
+      <JsonLd
+        schemas={[breadcrumbSchema([{ name: "Home", path: "/" }]), faqSchema(FAQS)]}
+      />
 
+      {/* ---------------------------------------------- 01 · HERO · HIGH ---
+          Dark ground over full-bleed photography. The estimator sits beside the
+          headline rather than further down the page: a visitor who drags the
+          slider has understood the entire product before reading the pitch. */}
       <PageHero
         tall
         priority
@@ -62,16 +96,18 @@ export default function HomePage() {
         photo={photos.houstonNight}
         title={
           <>
-            Let your customers{" "}
-            <br className="hidden sm:inline" />
-            say yes. <span className="text-accent">Every time.</span>
+            Let your customers say yes.
+            {" "}
+            {/* Forced break keeps "Every time." whole on its own line beside the
+                estimator, where the measure is narrower than a full-width hero. */}
+            <br className="hidden lg:inline" />
+            <span className="text-accent">Every time.</span>
           </>
         }
         intro={`Offer instant financing at the point of sale. One application reaches ${site.stats.lenders}+ lenders, approvals come back in about ten seconds, and your business is paid in full within 24 hours.`}
+        aside={<HeroPaymentEstimator />}
         actions={
           <>
-            {/* Anchors to the form further down rather than navigating away —
-                the visitor never leaves the page to start. */}
             <Magnetic>
               <ButtonLink href="#get-started" variant="accent" size="lg">
                 Become a partner <ArrowRight className="h-4 w-4" />
@@ -80,54 +116,49 @@ export default function HomePage() {
             <ButtonLink href="/partners" variant="outlineLight" size="lg">
               See how it works
             </ButtonLink>
-            <span className="label mt-2 text-steel sm:ml-4 sm:mt-0">
-              No setup fees · Nothing to install
-            </span>
           </>
         }
       />
 
-      {/* ------------------------------------------- Proof + who we are ----
-          The stats and the twenty-year story share one section; they were two
-          separate full-height blocks before, saying the same thing twice. */}
-      <Section tone="dark" id="proof" rail="Proof" className="py-20 sm:py-24">
-        <Container>
-          <StatBand />
+      {/* ----------------------------------------- 02 · STATEMENT · LOW ---
+          The page's first breath. Replaces the animated counter row: the same
+          proof, said as a sentence rather than displayed as a scoreboard. */}
+      <StatementSection
+        id="proof"
+        rail="Proof"
+        statement={
+          <>
+            Since 2003 we have said yes on{" "}
+            <span className="font-semibold text-ink">
+              {site.stats.merchants.toLocaleString()} files
+            </span>{" "}
+            a bank would have handed back, because a broker with{" "}
+            <span className="font-semibold text-ink">
+              {site.stats.lenders} lenders
+            </span>{" "}
+            is asking a different question than a bank with one.
+          </>
+        }
+        support={
+          <p>
+            A single lender has a box, and everything outside that box is a
+            decline. Our network covers every credit tier, from perfect files to
+            owners who have been through a bankruptcy, which is why the question
+            here is which lender fits rather than whether one does.{" "}
+            <a
+              href="/about"
+              className="text-accent-ink underline underline-offset-4"
+            >
+              More about GCS Funding
+            </a>
+            .
+          </p>
+        }
+      />
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-            <Reveal>
-              <Label tone="light">Why GCS Funding</Label>
-              <h2 className="display-sm mt-7 text-white">
-                Twenty years of getting deals funded when the bank said no
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="space-y-5 text-lg leading-relaxed text-mist">
-                <p>
-                  GCS Funding was created in 2003, back when receipts still came
-                  off carbon paper. More than{" "}
-                  {site.stats.merchants.toLocaleString()} merchants have trusted
-                  us with their daily business since.
-                </p>
-                <p>
-                  A broker is only worth what their lender network is worth. Ours
-                  covers every credit tier, from perfect credit to owners who have
-                  been through a bankruptcy. That is why we say yes on files that
-                  get one answer at a bank.
-                </p>
-              </div>
-              <div className="mt-8">
-                <ButtonLink href="/about" variant="outlineLight" size="md">
-                  More about GCS Funding <ArrowRight className="h-4 w-4" />
-                </ButtonLink>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
-
-      {/* ------------------------------------------------------ What we do */}
+      {/* ------------------------------------------- 03 · SERVICES · MED ---
+          Sparse ruled list, sticky heading. No imagery, so it reads quiet
+          against the photo panel that follows it. */}
       <Section tone="light" id="what-we-do" rail="What we do" className="py-20 sm:py-24">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[28rem_1fr] lg:gap-20">
@@ -148,58 +179,58 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* ------------------------------- Partner story + how it works ------
-          The four steps sit inside this section rather than occupying one of
-          their own; they are the mechanics of the argument being made here. */}
-      <Section tone="paper" id="partner" rail="Partner" className="py-20 sm:py-24">
-        <Container>
-          <SplitFeature
-            label="Partner program"
-            title="The estimate is not the problem. The total is."
-            photo={photos.poolDusk}
-            body={
-              <>
-                <p>
-                  A homeowner wants the spa, the tanning ledge, and the water
-                  feature. Then the number lands, and the build shrinks to the base
-                  package, or dies in the driveway entirely.
-                </p>
-                <p>
-                  Present a monthly payment alongside the total and the
-                  conversation changes. Buyers stop evaluating a lump sum and start
-                  evaluating a payment. The upgrades survive, and so does your
-                  margin.
-                </p>
-              </>
-            }
-          >
-            <div className="mt-10">
-              <ButtonLink href="/partners" variant="outline" size="md">
-                Explore the partner program <ArrowRight className="h-4 w-4" />
-              </ButtonLink>
-            </div>
-          </SplitFeature>
+      {/* -------------------------------------- 04 · PARTNER PANEL · HIGH ---
+          The third ground: an edge-to-edge photograph carrying its own copy,
+          rather than an image framed inside a container. */}
+      <PhotoPanel
+        id="partner"
+        rail="Partner"
+        label="Partner program"
+        title="The estimate is not the problem. The total is."
+        photo={photos.poolDusk}
+        points={STEPS}
+        body={
+          <p>
+            A homeowner wants the spa, the tanning ledge and the water feature.
+            Then the number lands, and the build shrinks to the base package or
+            dies in the driveway. Present a monthly payment alongside the total
+            and buyers stop evaluating a lump sum. The upgrades survive, and so
+            does your margin.
+          </p>
+        }
+        actions={
+          <ButtonLink href="/partners" variant="accent" size="lg">
+            Explore the partner program <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        }
+      />
 
-          <div className="mt-20">
-            <Label>How it works</Label>
-            <div className="mt-8">
-              <NumberedList items={STEPS} />
-            </div>
-          </div>
-        </Container>
-      </Section>
+      {/* ---------------------------------------- 05 · PULL QUOTE · LOW --- */}
+      <PullQuote
+        id="position"
+        rail="Position"
+        quote={
+          <>
+            Every business already has customers who want the work and cannot
+            write the check today. Financing does not find you new buyers. It
+            stops you losing the ones standing in front of you.
+          </>
+        }
+        attribution={`GCS Funding · Cypress, Texas · Since ${site.founded}`}
+      />
 
-      {/* ------------------------------------------------------- Industries */}
+      {/* ------------------------------------------ 06 · INDUSTRIES · MED ---
+          Two-column compact index, a different composition from the services
+          list above so the page does not run the same module twice. */}
       <Section tone="light" id="industries" rail="Industries" className="py-20 sm:py-24">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[28rem_1fr] lg:gap-20">
-            <Heading
-              label="Industries"
-              title="Built for the businesses where price is the last objection"
-              intro="Every industry below sells a high-ticket, largely discretionary purchase. That is exactly where a monthly payment turns a maybe into a signature."
-              className="lg:sticky lg:top-32 lg:self-start"
-            />
-            <LinkList
+          <Heading
+            label="Industries"
+            title="Built for the businesses where price is the last objection"
+            intro="Every industry below sells a high-ticket, largely discretionary purchase. That is exactly where a monthly payment turns a maybe into a signature."
+          />
+          <div className="mt-14">
+            <IndexGrid
               items={industries.map((industry) => ({
                 href: `/partners/${industry.slug}`,
                 title: industry.name,
@@ -210,6 +241,10 @@ export default function HomePage() {
         </Container>
       </Section>
 
+      {/* ------------------------------------------------ 07 · FAQ · LOW --- */}
+      <FaqSection faqs={FAQS} title="The questions we get asked first" />
+
+      {/* ----------------------------------------------- 08 · FORM · HIGH --- */}
       <LeadSection title="Tell us about the business" />
     </>
   );

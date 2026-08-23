@@ -23,9 +23,14 @@ export const site = {
    * Per client direction the phone is intentionally NOT surfaced in the header or
    * as a click-to-call button. It appears only in the footer, JSON-LD, and the
    * post-submission thank-you page so that Google can verify the entity.
+   *
+   * If Scott changes his mind, flip `showPhoneInHeader` below. Nothing else needs
+   * to change: the header, the mobile drawer, and the mobile sticky bar all read
+   * that one value.
    */
   phone: "(832) 526-8133",
   phoneRaw: "+18325268133",
+  showPhoneInHeader: false,
 
   address: {
     // NEEDS_SCOTT: "STE 1872" indicates a private mailbox. Google Business Profile
@@ -53,6 +58,17 @@ export const site = {
     maxConsumerLoan: 100_000,
     maxLineOfCredit: 300_000,
   },
+
+  /**
+   * NEEDS_SCOTT: representative APR used by the homepage payment estimator.
+   *
+   * Every payment the site displays is computed from this one number and the APR
+   * is shown on screen next to the payment, which is what Regulation Z requires
+   * once an advertisement states a payment amount. It is deliberately a single
+   * editable value rather than a figure hard-coded into a component. Confirm the
+   * real mid-tier program rate with Scott before launch.
+   */
+  representativeApr: 12.99,
 } as const;
 
 /** Primary metro plus the surrounding suburbs we build city landing pages for. */

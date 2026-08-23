@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/atmosphere";
 import {
@@ -14,7 +13,6 @@ import {
   SectionNumber,
 } from "@/components/ui/primitives";
 import type { Photo } from "@/lib/photos";
-import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +28,7 @@ export function PageHero({
   actions,
   trail,
   tall = false,
+  aside,
   children,
 }: {
   label: string;
@@ -40,6 +39,8 @@ export function PageHero({
   actions?: React.ReactNode;
   trail?: { name: string; path: string }[];
   tall?: boolean;
+  /** Optional panel set beside the headline on large screens. */
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
@@ -59,7 +60,7 @@ export function PageHero({
       />
       <div className="scrim absolute inset-0 -z-10" aria-hidden="true" />
 
-      <Container className="relative pb-16 pt-40 sm:pb-24 sm:pt-48">
+      <Container className="relative pb-14 pt-32 sm:pb-24 sm:pt-48">
         {trail ? (
           <nav aria-label="Breadcrumb" className="mb-10">
             <ol className="label flex flex-wrap items-center gap-2.5 text-steel">
@@ -79,41 +80,58 @@ export function PageHero({
           </nav>
         ) : null}
 
-        <Reveal>
-          <Label tone="light">{label}</Label>
-        </Reveal>
+        <div
+          className={cn(
+            aside
+              ? "grid items-end gap-10 sm:gap-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16"
+              : undefined,
+          )}
+        >
+          <div>
+            <Reveal>
+              <Label tone="light">{label}</Label>
+            </Reveal>
 
-        <Reveal delay={0.08}>
-          <h1
-            className={cn(
-              "mt-8 max-w-5xl text-white",
-              tall ? "display" : "display-sm",
-            )}
-          >
-            {title}
-          </h1>
-        </Reveal>
+            <Reveal delay={0.08}>
+              <h1
+                className={cn(
+                  "mt-6 text-white sm:mt-8",
+                  aside ? "max-w-3xl" : "max-w-5xl",
+                  tall ? "display" : "display-sm",
+                )}
+              >
+                {title}
+              </h1>
+            </Reveal>
 
-        {/* The green rule beneath the headline is the brand's signature mark. */}
-        <Reveal delay={0.14}>
-          <span className="mt-10 block h-0.5 w-28 bg-accent" aria-hidden="true" />
-        </Reveal>
+            {/* The green rule beneath the headline is the brand's signature mark. */}
+            <Reveal delay={0.14}>
+              <span className="mt-8 block h-0.5 w-28 bg-accent sm:mt-10" aria-hidden="true" />
+            </Reveal>
 
-        {intro ? (
-          <Reveal delay={0.18}>
-            <p className="mt-10 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">
-              {intro}
-            </p>
-          </Reveal>
-        ) : null}
+            {intro ? (
+              <Reveal delay={0.18}>
+                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mist sm:mt-10 sm:text-xl">
+                  {intro}
+                </p>
+              </Reveal>
+            ) : null}
 
-        {actions ? (
-          <Reveal delay={0.24}>
-            <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center">
-              {actions}
-            </div>
-          </Reveal>
-        ) : null}
+            {actions ? (
+              <Reveal delay={0.24}>
+                <div className="mt-9 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:items-center">
+                  {actions}
+                </div>
+              </Reveal>
+            ) : null}
+          </div>
+
+          {aside ? (
+            <Reveal delay={0.3} direction="right">
+              {aside}
+            </Reveal>
+          ) : null}
+        </div>
 
         {children}
       </Container>
@@ -183,38 +201,6 @@ export function NumberedList({
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Enormous numbers on near-black. The proof section. */
-export function StatBand({
-  stats,
-}: {
-  stats?: { value: number; prefix?: string; suffix?: string; label: string }[];
-}) {
-  const data = stats ?? [
-    { value: site.stats.yearsInBusiness, suffix: "+", label: "Years in business" },
-    { value: site.stats.lenders, suffix: "+", label: "National lenders" },
-    { value: site.stats.merchants, suffix: "+", label: "Merchants processing" },
-    { value: 24, suffix: "hr", label: "To funding" },
-  ];
-
-  return (
-    <div className="grid border-t hairline-dark sm:grid-cols-2 lg:grid-cols-4">
-      {data.map((stat, index) => (
-        <div
-          key={stat.label}
-          className="border-b border-r hairline-dark px-2 py-10 last:border-r-0 sm:px-6 lg:py-14"
-        >
-          <Reveal delay={index * 0.06}>
-            <p className="font-display text-[clamp(2.75rem,5.5vw,4.5rem)] font-extrabold leading-none tracking-[-0.05em] text-white">
-              <CountUp to={stat.value} prefix={stat.prefix ?? ""} suffix={stat.suffix ?? ""} />
-            </p>
-            <p className="label mt-5 text-steel">{stat.label}</p>
-          </Reveal>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -385,47 +371,250 @@ export function LinkList({
   );
 }
 
+/* ===================================================================== */
+/*  LOW-activity sections                                                */
+/*                                                                       */
+/*  Two HIGH sections may never sit next to each other. These are the     */
+/*  breaks: one idea, one line of type, nothing to scan. They also carry  */
+/*  the third heading treatment, so the page changes voice as well as     */
+/*  ground when it slows down.                                           */
+/* ===================================================================== */
+
 /**
- * Asymmetric image + copy block. The workhorse layout that replaces the
- * repeated centred card grids.
+ * A single oversized statement on the light ground. Replaces the animated stat
+ * band: the same proof, delivered as a sentence a person would actually say
+ * rather than a row of counting numbers.
  */
-export function SplitFeature({
+export function StatementSection({
+  statement,
+  support,
+  id,
+  rail,
+}: {
+  statement: React.ReactNode;
+  support?: React.ReactNode;
+  id?: string;
+  rail?: string;
+}) {
+  return (
+    <Section tone="light" id={id} rail={rail} className="py-28 sm:py-40">
+      <Container>
+        <Reveal>
+          <p className="display-quiet max-w-4xl text-ink">{statement}</p>
+        </Reveal>
+        {support ? (
+          <Reveal delay={0.1}>
+            <div className="mt-12 max-w-xl border-t hairline pt-7 text-base leading-relaxed text-ink-soft">
+              {support}
+            </div>
+          </Reveal>
+        ) : null}
+      </Container>
+    </Section>
+  );
+}
+
+/**
+ * The dark-ground counterpart. Used for a quotation or a flat statement of
+ * position, set against the near-black so the page takes a visible breath
+ * between two dense sections.
+ */
+export function PullQuote({
+  quote,
+  attribution,
+  id,
+  rail,
+}: {
+  quote: React.ReactNode;
+  attribution?: string;
+  id?: string;
+  rail?: string;
+}) {
+  return (
+    <Section tone="dark" id={id} rail={rail} className="py-28 sm:py-40">
+      <Container>
+        <Reveal>
+          <span className="block h-0.5 w-20 bg-accent" aria-hidden="true" />
+          <blockquote className="display-quiet mt-10 max-w-4xl text-white">
+            {quote}
+          </blockquote>
+          {attribution ? (
+            <p className="label mt-10 text-steel">{attribution}</p>
+          ) : null}
+        </Reveal>
+      </Container>
+    </Section>
+  );
+}
+
+/* ===================================================================== */
+/*  Full-bleed photo panel                                               */
+/* ===================================================================== */
+
+/**
+ * The third ground.
+ *
+ * An edge-to-edge photograph carrying its own copy, rather than an image framed
+ * inside a container. Without this the page only has two backgrounds, since
+ * bone and paper are a shade apart and nobody perceives them as different
+ * sections. Type always sits on a scrim so it clears contrast at every
+ * viewport.
+ */
+export function PhotoPanel({
   label,
   title,
   body,
   photo,
-  flip = false,
-  children,
+  align = "left",
+  points,
+  actions,
+  id,
+  rail,
 }: {
   label: string;
-  title: string;
-  body: React.ReactNode;
+  title: React.ReactNode;
+  body?: React.ReactNode;
   photo: Photo;
-  flip?: boolean;
-  children?: React.ReactNode;
+  align?: "left" | "right";
+  points?: string[];
+  actions?: React.ReactNode;
+  id?: string;
+  rail?: string;
 }) {
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <Reveal direction={flip ? "right" : "left"} className={flip ? "lg:order-2" : undefined}>
-        <Label>{label}</Label>
-        <h2 className="display-sm mt-7 text-ink">{title}</h2>
-        <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
-          {body}
-        </div>
-        {children}
-      </Reveal>
+    <section
+      id={id}
+      data-rail={rail}
+      className="grain relative isolate flex min-h-[78svh] items-center overflow-hidden bg-void py-24 sm:py-32"
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover"
+      />
+      <div
+        className={cn(
+          "absolute inset-0 -z-10",
+          align === "right" ? "scrim-panel-right" : "scrim-panel",
+        )}
+        aria-hidden="true"
+      />
 
-      <Reveal direction={flip ? "left" : "right"} className={flip ? "lg:order-1" : undefined}>
-        <div className="relative aspect-4/5 overflow-hidden bg-graphite sm:aspect-3/2 lg:aspect-4/5">
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="(min-width: 1024px) 44vw, 100vw"
-            className="object-cover"
-          />
+      <Container>
+        <div
+          className={cn(
+            "max-w-2xl",
+            align === "right" ? "ml-auto text-left" : undefined,
+          )}
+        >
+          <Reveal>
+            <Label tone="light">{label}</Label>
+            <h2 className="display-sm mt-7 text-white">{title}</h2>
+          </Reveal>
+
+          {body ? (
+            <Reveal delay={0.08}>
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-mist">
+                {body}
+              </div>
+            </Reveal>
+          ) : null}
+
+          {points ? (
+            <Reveal delay={0.12}>
+              <ul className="mt-10 border-t hairline-dark">
+                {points.map((point) => (
+                  <li
+                    key={point}
+                    className="border-b hairline-dark py-4 text-mist"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+
+          {actions ? (
+            <Reveal delay={0.16}>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">{actions}</div>
+            </Reveal>
+          ) : null}
         </div>
-      </Reveal>
-    </div>
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * Compact two-column ruled index.
+ *
+ * Deliberately not LinkList. The homepage lists services and industries a few
+ * sections apart, and running the identical module twice is the repetition the
+ * standard rules out. This one is denser, two columns, with the meta value
+ * carried under the name rather than opposite it.
+ */
+export function IndexGrid({
+  items,
+  tone = "dark",
+}: {
+  items: { href: string; title: string; meta?: string }[];
+  tone?: "dark" | "light";
+}) {
+  return (
+    <ul
+      className={cn(
+        "grid border-t sm:grid-cols-2",
+        tone === "light" ? "hairline-dark" : "hairline",
+      )}
+    >
+      {items.map((item, index) => (
+        <li
+          key={item.href}
+          className={cn(
+            "border-b sm:odd:border-r",
+            tone === "light" ? "hairline-dark" : "hairline",
+          )}
+        >
+          <Reveal delay={index * 0.03}>
+            <Link
+              href={item.href}
+              className="group/idx flex items-start justify-between gap-5 py-6 sm:odd:pr-8 sm:even:pl-8"
+            >
+              <span>
+                <span
+                  className={cn(
+                    "block font-display text-lg font-bold leading-tight tracking-[-0.03em] transition-colors sm:text-xl",
+                    tone === "light"
+                      ? "text-white group-hover/idx:text-accent"
+                      : "text-ink group-hover/idx:text-accent-ink",
+                  )}
+                >
+                  {item.title}
+                </span>
+                {item.meta ? (
+                  <span
+                    className={cn(
+                      "label mt-2.5 block",
+                      tone === "light" ? "text-steel" : "text-ink-soft",
+                    )}
+                  >
+                    {item.meta}
+                  </span>
+                ) : null}
+              </span>
+              <ArrowUpRight
+                className={cn(
+                  "mt-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover/idx:translate-x-1 group-hover/idx:-translate-y-1",
+                  tone === "light" ? "text-accent" : "text-accent-ink",
+                )}
+              />
+            </Link>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -111,6 +111,20 @@ export const locations: Location[] = [
       body: "In a market with strong household income but heavy mortgage and property tax load, homeowners are payment buyers rather than cash buyers. Presenting a monthly option alongside the estimate is often the entire difference between the base package and the full scope.",
     },
   },
+];
+
+/**
+ * Parked city pages.
+ *
+ * Six city pages is a lot of near-neighbour surface area for a business whose
+ * ranking driver is national lender coverage rather than proximity, so the list
+ * above was cut back to the three markets GCS is actually anchored in. These
+ * three are kept verbatim rather than deleted: the content is genuinely
+ * differentiated, and restoring one is a matter of moving it back into
+ * `locations` above. Any parked slug redirects to /locations/houston, which is
+ * the metro parent for all three.
+ */
+export const archivedLocations: Location[] = [
   {
     slug: "the-woodlands",
     city: "The Woodlands",
