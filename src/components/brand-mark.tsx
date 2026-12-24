@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Vector rebuild of the GCS diamond so it stays crisp at any size and can be
- * animated (the loader draws it stroke-first). The raster logo in
- * /public/brand is still used wherever the full lockup is required.
+ * The Larkstone mark: a cut stone drawn as a six-sided outline, with a rising
+ * line inside it for the lark. Built in vector so it stays crisp at any size
+ * and can be animated (the loader draws it stroke-first).
  */
 export function BrandMark({
   className,
@@ -19,28 +19,21 @@ export function BrandMark({
       aria-hidden="true"
       className={cn("h-9 w-9", className)}
     >
-      <g transform="rotate(45 60 60)">
-        <rect
-          x="18"
-          y="18"
-          width="72"
-          height="72"
-          rx="12"
-          stroke="var(--color-logo-green)"
-          strokeWidth="13"
-          className={animated ? "brand-mark-stroke" : undefined}
-        />
-        <rect
-          x="30"
-          y="30"
-          width="72"
-          height="72"
-          rx="12"
-          stroke="var(--color-logo-blue)"
-          strokeWidth="13"
-          className={animated ? "brand-mark-stroke brand-mark-stroke-2" : undefined}
-        />
-      </g>
+      <path
+        d="M60 10 L103 35 L103 85 L60 110 L17 85 L17 35 Z"
+        stroke="var(--color-logo-green)"
+        strokeWidth="9"
+        strokeLinejoin="round"
+        className={animated ? "brand-mark-stroke" : undefined}
+      />
+      <path
+        d="M38 76 L54 58 L66 68 L84 44"
+        stroke="var(--color-logo-blue)"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={animated ? "brand-mark-stroke brand-mark-stroke-2" : undefined}
+      />
     </svg>
   );
 }

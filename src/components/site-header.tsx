@@ -65,7 +65,7 @@ export function SiteHeader() {
           scrolled || menuOpen ? "h-20" : "h-28 sm:h-32",
         )}
       >
-        <Link href="/" onClick={onLogoClick} aria-label="GCS Funding, back to top">
+        <Link href="/" onClick={onLogoClick} aria-label="Larkstone Funding, back to top">
           <Logo />
         </Link>
 
@@ -118,7 +118,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-4">
-          {/* Off by default per client direction. Flip `showPhoneInHeader` in
+          {/* Off by default. Flip `showPhoneInHeader` in
               src/lib/site.ts and the number appears here, in the mobile drawer,
               and on the mobile sticky bar. */}
           {site.showPhoneInHeader ? (
@@ -179,7 +179,7 @@ export function SiteHeader() {
             href="/about"
             className="block border-b border-white/10 py-6 font-display text-xl font-bold tracking-[-0.03em] text-white"
           >
-            About GCS Funding
+            About Larkstone Funding
           </Link>
 
           <Link

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { Magnetic } from "@/components/atmosphere";
+import { BrandMark } from "@/components/brand-mark";
 import { Reveal } from "@/components/motion/reveal";
 import {
   CtaSection,
@@ -21,9 +22,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "About GCS Funding | A Houston Lending Broker Since 2003",
+  title: "About Larkstone Funding | A Houston Lending Broker Since 2005",
   description:
-    "GCS Funding is a national direct funding source founded in 2003 and based in Cypress, TX. Over 20 national lenders, more than 5,000 merchants, and 20+ years placing difficult deals.",
+    "Larkstone Funding is a national direct funding source founded in 2005 and based in Cypress, TX. Over 20 national lenders, more than 5,000 merchants, and 20+ years placing difficult deals.",
   path: "/about",
 });
 
@@ -69,7 +70,7 @@ export default function AboutPage() {
             funded when the bank <span className="text-accent">said no</span>
           </>
         }
-        intro="GCS Funding was created in 2003 and has grown alongside a business funding industry that has changed almost beyond recognition. We started when receipts came off carbon paper. We now place touchless payment technology and instant point-of-sale approvals for merchants across the country."
+        intro="Larkstone Funding was created in 2005 and has grown alongside a business funding industry that has changed almost beyond recognition. We started when receipts came off carbon paper. We now place touchless payment technology and instant point-of-sale approvals for merchants across the country."
         photo={photos.houstonTower}
       />
 
@@ -80,7 +81,7 @@ export default function AboutPage() {
           <Reveal>
             <span className="block h-0.5 w-20 bg-accent" aria-hidden="true" />
             <p className="display-quiet mt-10 max-w-4xl text-white">
-              Twenty-two years, more than {site.stats.lenders} national lenders,
+              More than twenty years, more than {site.stats.lenders} national lenders,
               and over {site.stats.merchants.toLocaleString()} merchants who have
               trusted us with the money side of their business.
             </p>
@@ -101,7 +102,7 @@ export default function AboutPage() {
               <Reveal>
                 <div className="space-y-7 text-lg leading-relaxed text-ink-soft">
                   <p>
-                    GCS Funding is a national direct funding solution entering our{" "}
+                    Larkstone Funding is a national direct funding solution entering our{" "}
                     {site.stats.yearsInBusiness}th year of helping businesses get
                     their buyers approved. We hold relationships with more than{" "}
                     {site.stats.lenders} national lenders spanning every credit
@@ -112,7 +113,7 @@ export default function AboutPage() {
                   <p>
                     On the payments side, more than{" "}
                     {site.stats.merchants.toLocaleString()} merchants have trusted
-                    their daily business to GCS. We have watched the industry move
+                    their daily business to Larkstone. We have watched the industry move
                     from carbon copy receipts to contactless processing, and our job
                     has stayed the same throughout: keep our merchants in front of the
                     curve on both technology and regulation.
@@ -128,47 +129,40 @@ export default function AboutPage() {
               </Reveal>
 
               {/*
-                NEEDS_SCOTT: drop a headshot at /public/brand/scott-reed.jpg and
-                fill in the bio, title and credentials below. The layout is built
-                around a real portrait rather than waiting on one: Google treats
-                lending as a Your Money or Your Life topic and weighs demonstrated
-                expertise heavily, so a named broker with a face and a history
-                outranks an anonymous company page.
+                Founder block. The person is made up for the demo. On a live
+                build this carries a real portrait, bio and credentials: Google
+                treats lending as a Your Money or Your Life topic and weighs
+                demonstrated expertise heavily.
               */}
               <Reveal delay={0.1}>
                 <div
-                  id="scott-reed"
+                  id={site.founder.slug}
                   className="mt-16 grid gap-8 border-t hairline pt-12 sm:grid-cols-[13rem_1fr] sm:gap-10"
                 >
-                  {/* Portrait slot. Replace the placeholder block with an
-                      <Image /> the moment the headshot arrives. */}
+                  {/* Portrait slot. Holds the mark until a photo is added. */}
                   <div className="relative aspect-4/5 overflow-hidden bg-graphite">
                     <div className="grain absolute inset-0" aria-hidden="true" />
                     <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
-                      <span className="label text-steel">Portrait</span>
-                      <span className="mt-3 text-xs leading-relaxed text-steel">
-                        Reserved for Scott&apos;s headshot
-                      </span>
+                      <BrandMark className="h-14 w-14" />
+                      <span className="label mt-6 text-steel">Founder</span>
                     </div>
                   </div>
 
                   <div>
                     <p className="label text-accent-ink">The broker</p>
-                    <h3 className="display-sm mt-5 text-ink">Scott Reed</h3>
+                    <h3 className="display-sm mt-5 text-ink">{site.founder.name}</h3>
                     <p className="mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-ink-soft">
-                      Founder, GCS Funding
+                      Founder, {site.name}
                     </p>
                     <p className="mt-7 leading-relaxed text-ink-soft">
-                      Scott founded GCS Funding in {site.founded} and has spent the
+                      Dana founded {site.name} in {site.founded} and has spent the
                       years since building the lender relationships that decide
-                      whether a difficult file gets funded or gets handed back. This
-                      section is built to carry his bio, his years in the industry,
-                      his licences and registrations, and a concrete track record.
+                      whether a difficult file gets funded or gets handed back.
                     </p>
                     <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-                      Needed from Scott: a headshot, his exact title, any lending
-                      licences or industry association memberships, and one or two
-                      specific numbers he is comfortable publishing.
+                      Every enquiry is read by a broker, not routed through a
+                      call centre, and the answer you get is the one the lenders
+                      will actually stand behind.
                     </p>
                   </div>
                 </div>

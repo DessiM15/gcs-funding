@@ -5,7 +5,7 @@
  * local industry mix, real reasons a business there needs funding. Spinning one
  * template with the city name swapped is a doorway-page violation under Google's
  * spam policies, so every `context` and `industries` value below is specific to
- * that city and the pages are intentionally limited to markets GCS actually serves.
+ * that city and the pages are intentionally limited to markets Larkstone actually serves.
  */
 
 export type Location = {
@@ -30,7 +30,7 @@ export const locations: Location[] = [
     city: "Houston",
     metaTitle: "Business Funding & Customer Financing in Houston, TX",
     metaDescription:
-      "Houston business lines of credit to $300K, equipment and truck financing, high-risk card processing, and customer financing programs. A Houston-area broker since 2003.",
+      "Houston business lines of credit to $300K, equipment and truck financing, high-risk card processing, and customer financing programs. A Houston-area broker since 2005.",
     targetKeyword: "business funding Houston",
     context:
       "Houston runs on small and mid-sized businesses that serve energy, healthcare, construction, and logistics, and almost all of them carry the same problem: revenue arrives on someone else's schedule while payroll arrives on yours. It is also a city where hurricane season, freeze events, and energy cycles can reshape a quarter without warning, which is exactly when a line of credit that was opened in a calm month earns its keep.",
@@ -59,7 +59,7 @@ export const locations: Location[] = [
     city: "Cypress",
     metaTitle: "Business Funding & Customer Financing in Cypress, TX",
     metaDescription:
-      "GCS Funding is based in Cypress, TX. Business lines of credit, equipment financing, surcharge card processing, and customer financing programs for Cypress-area businesses.",
+      "Larkstone Funding is based in Cypress, TX. Business lines of credit, equipment financing, surcharge card processing, and customer financing programs for Cypress-area businesses.",
     targetKeyword: "business funding Cypress TX",
     context:
       "Cypress is our home market. The Highway 290 and Grand Parkway corridor has absorbed years of rooftop growth, and that growth has pulled in exactly the businesses that benefit most from consumer financing: pool builders, remodelers, HVAC companies, landscapers, and med spas serving a large base of newer homes with owners who are still building equity.",
@@ -80,7 +80,7 @@ export const locations: Location[] = [
     ],
     angle: {
       title: "A local broker, not a call center",
-      body: "GCS Funding has operated out of Cypress since 2003. That matters less for the paperwork and more for the part that actually decides deals: knowing which lenders move quickly on a Cypress home services business, and which ones will waste two weeks before declining.",
+      body: "Larkstone Funding has operated out of Cypress since 2005. That matters less for the paperwork and more for the part that actually decides deals: knowing which lenders move quickly on a Cypress home services business, and which ones will waste two weeks before declining.",
     },
   },
   {
@@ -88,7 +88,7 @@ export const locations: Location[] = [
     city: "Katy",
     metaTitle: "Business Funding & Customer Financing in Katy, TX",
     metaDescription:
-      "Customer financing programs, business lines of credit, and merchant processing for Katy, TX businesses. Approvals in as fast as 20 minutes. Serving Katy since 2003.",
+      "Customer financing programs, business lines of credit, and merchant processing for Katy, TX businesses. Approvals in as fast as 20 minutes. Serving Katy since 2005.",
     targetKeyword: "business funding Katy TX",
     context:
       "Katy's growth along I-10 and the Grand Parkway has produced a dense base of owner-operated home services and retail businesses chasing a large, relatively affluent residential market. In that environment the constraint is rarely demand. It is the customer's ability to say yes to the full ticket in one payment.",
@@ -118,7 +118,7 @@ export const locations: Location[] = [
  *
  * Six city pages is a lot of near-neighbour surface area for a business whose
  * ranking driver is national lender coverage rather than proximity, so the list
- * above was cut back to the three markets GCS is actually anchored in. These
+ * above was cut back to the three markets Larkstone is actually anchored in. These
  * three are kept verbatim rather than deleted: the content is genuinely
  * differentiated, and restoring one is a matter of moving it back into
  * `locations` above. Any parked slug redirects to /locations/houston, which is
@@ -158,7 +158,7 @@ export const archivedLocations: Location[] = [
     city: "Sugar Land",
     metaTitle: "Business Funding & Customer Financing in Sugar Land, TX",
     metaDescription:
-      "Merchant processing, high-risk placement, business lines of credit, and customer financing for Sugar Land, TX businesses. Over 5,000 merchants processing with GCS.",
+      "Merchant processing, high-risk placement, business lines of credit, and customer financing for Sugar Land, TX businesses. Over 5,000 merchants processing with Larkstone.",
     targetKeyword: "business funding Sugar Land TX",
     context:
       "Sugar Land and the wider Fort Bend market hold one of the most diverse small business bases in the metro, with a heavy concentration of independent retail, restaurants, and owner-operated medical and professional practices. For businesses in that mix, card processing costs are often a larger monthly line item than anyone realizes until they are shown the statement.",

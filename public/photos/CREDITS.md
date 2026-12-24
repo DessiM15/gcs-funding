@@ -14,5 +14,5 @@ so any image can be traced or replaced.
 | dental-suite.jpg | Kari Bjorn Photography | photo-1704455306251-b4634215d98f |
 | card-reader.jpg | SumUp | photo-1750263239811-bfad7ceffa10 |
 
-Replace any of these with Scott's own project photography by dropping a file of
+Replace any of these with a client's own project photography by dropping a file of
 the same name into this directory. Paths are referenced once, in src/lib/photos.ts.

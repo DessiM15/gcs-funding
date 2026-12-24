@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Customer Financing ROI Calculator for Contractors | GCS Funding",
+  title: "Customer Financing ROI Calculator for Contractors | Larkstone Funding",
   description:
     "See what offering customer financing would do to your revenue. Model close rate and average ticket lift for contractors, practices, and retailers. Free calculator.",
   path: "/resources/financing-impact-calculator",

@@ -26,9 +26,9 @@ import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Customer Financing & Business Funding in Houston | GCS Funding",
+  title: "Customer Financing & Business Funding in Houston | Larkstone Funding",
   description:
-    "Offer your customers instant financing at the point of sale, or secure a line of credit up to $300K. GCS Funding is a national direct funding source in Cypress, TX with 20+ lenders since 2003.",
+    "Offer your customers instant financing at the point of sale, or secure a line of credit up to $300K. Larkstone Funding is a national direct funding source in Cypress, TX with 20+ lenders since 2005.",
   path: "/",
 });
 
@@ -128,7 +128,7 @@ export default function HomePage() {
         rail="Proof"
         statement={
           <>
-            Since 2003 we have said yes on{" "}
+            Since 2005 we have said yes on{" "}
             <span className="font-semibold text-ink">
               {site.stats.merchants.toLocaleString()} files
             </span>{" "}
@@ -149,7 +149,7 @@ export default function HomePage() {
               href="/about"
               className="text-accent-ink underline underline-offset-4"
             >
-              More about GCS Funding
+              More about Larkstone Funding
             </a>
             .
           </p>
@@ -216,7 +216,7 @@ export default function HomePage() {
             stops you losing the ones standing in front of you.
           </>
         }
-        attribution={`GCS Funding · Cypress, Texas · Since ${site.founded}`}
+        attribution={`Larkstone Funding · Cypress, Texas · Since ${site.founded}`}
       />
 
       {/* ------------------------------------------ 06 · INDUSTRIES · MED ---

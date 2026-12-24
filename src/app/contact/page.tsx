@@ -8,9 +8,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Contact GCS Funding | Houston Business Funding & Financing",
+  title: "Contact Larkstone Funding | Houston Business Funding & Financing",
   description:
-    "Tell us about your business and we will come back within one business day with the funding, financing, or processing program that fits. Serving the Houston area since 2003.",
+    "Tell us about your business and we will come back within one business day with the funding, financing, or processing program that fits. Serving the Houston area since 2005.",
   path: "/contact",
 });
 

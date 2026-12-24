@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
 
 const MAX_DURATION = 700;
-const SESSION_KEY = "gcs-intro-seen";
+const SESSION_KEY = "larkstone-intro-seen";
 
 /**
  * First-visit brand moment.
@@ -66,7 +66,7 @@ export function BrandLoader() {
         <BrandMark animated className="h-16 w-16" />
         <span className="intro-rule mt-7 block h-px w-40 bg-accent" />
         <span className="intro-fade mt-5 text-[0.6rem] font-semibold uppercase tracking-[0.32em] text-steel">
-          Securing Funding Options
+          Business Funding, Placed Right
         </span>
       </div>
     </div>

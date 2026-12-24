@@ -5,9 +5,9 @@
  * commercial query ("customer financing for pool companies"). Volume is low but
  * intent is extremely high, and almost no competitor writes for these terms.
  *
- * The industry list mirrors the verticals GCS already names on its live site
- * (home contractor, construction, landscape, HVAC, medical, cosmetic, dental,
- * auto, retail), so nothing here claims an industry the business does not serve.
+ * The industry list covers the verticals where point-of-sale financing is most
+ * common (home contractor, construction, landscape, HVAC, medical, cosmetic,
+ * dental, auto, retail).
  */
 
 export type Industry = {
@@ -43,7 +43,7 @@ export const industries: Industry[] = [
     name: "Pool Builders & Service",
     audience: "pool builders",
     h1: "Customer financing for pool builders",
-    metaTitle: "Customer Financing for Pool Companies | GCS Funding",
+    metaTitle: "Customer Financing for Pool Companies | Larkstone Funding",
     metaDescription:
       "Offer pool financing at the point of sale. Approvals to $100,000, down to a 500 FICO, decisions in seconds. Help Houston homeowners build the pool they actually want.",
     targetKeyword: "customer financing for pool companies",
@@ -84,9 +84,9 @@ export const industries: Industry[] = [
     name: "HVAC Contractors",
     audience: "HVAC contractors",
     h1: "Customer financing for HVAC contractors",
-    metaTitle: "Customer Financing for HVAC Companies | GCS Funding",
+    metaTitle: "Customer Financing for HVAC Companies | Larkstone Funding",
     metaDescription:
-      "Stop losing full-system replacements to repair-only decisions. Instant HVAC customer financing, approvals down to 500 FICO, funded in 24 hours. Houston-based since 2003.",
+      "Stop losing full-system replacements to repair-only decisions. Instant HVAC customer financing, approvals down to 500 FICO, funded in 24 hours. Houston-based since 2005.",
     targetKeyword: "customer financing for HVAC companies",
     problem:
       "It is 104 degrees, the twenty-year-old system just died, and the homeowner did not wake up with eight thousand dollars. So they ask you to patch it one more time.",
@@ -125,7 +125,7 @@ export const industries: Industry[] = [
     name: "Roofing Contractors",
     audience: "roofing contractors",
     h1: "Customer financing for roofing companies",
-    metaTitle: "Customer Financing for Roofing Companies | GCS Funding",
+    metaTitle: "Customer Financing for Roofing Companies | Larkstone Funding",
     metaDescription:
       "Close roofing jobs that insurance will not cover. Financing to $100,000, approvals in seconds down to 500 FICO, paid to your business in 24 hours.",
     targetKeyword: "customer financing for roofing companies",
@@ -166,7 +166,7 @@ export const industries: Industry[] = [
     name: "Remodeling & Home Improvement",
     audience: "remodelers",
     h1: "Customer financing for remodeling contractors",
-    metaTitle: "Customer Financing for Remodeling Contractors | GCS Funding",
+    metaTitle: "Customer Financing for Remodeling Contractors | Larkstone Funding",
     metaDescription:
       "Offer home improvement financing at the point of sale. Up to $100,000, terms to 84 months, approvals down to 500 FICO, funded in 24 hours. Houston-based.",
     targetKeyword: "customer financing for remodeling contractors",
@@ -207,7 +207,7 @@ export const industries: Industry[] = [
     name: "Medical & Med Spa",
     audience: "medical and aesthetic practices",
     h1: "Patient financing for medical and med spa practices",
-    metaTitle: "Patient Financing for Medical & Med Spas | GCS Funding",
+    metaTitle: "Patient Financing for Medical & Med Spas | Larkstone Funding",
     metaDescription:
       "Offer patient financing for elective and cosmetic procedures. Soft-pull approvals in seconds, down to 500 FICO, up to $100,000, paid to your practice in 24 hours.",
     targetKeyword: "patient financing for med spas",
@@ -248,7 +248,7 @@ export const industries: Industry[] = [
     name: "Dental Practices",
     audience: "dental practices",
     h1: "Patient financing for dental practices",
-    metaTitle: "Patient Financing for Dental Practices | GCS Funding",
+    metaTitle: "Patient Financing for Dental Practices | Larkstone Funding",
     metaDescription:
       "Get more treatment plans accepted. Dental patient financing with soft-pull approvals in seconds, down to 500 FICO, up to $100,000, funded to your practice in 24 hours.",
     targetKeyword: "patient financing for dental practices",
@@ -289,7 +289,7 @@ export const industries: Industry[] = [
     name: "Auto Repair & Sales",
     audience: "auto repair shops and dealers",
     h1: "Customer financing for auto repair shops and dealers",
-    metaTitle: "Customer Financing for Auto Repair Shops | GCS Funding",
+    metaTitle: "Customer Financing for Auto Repair Shops | Larkstone Funding",
     metaDescription:
       "Approve customers for repairs they cannot pay for today. Financing from $500 to $100,000, decisions in seconds, down to 500 FICO, paid to your shop in 24 hours.",
     targetKeyword: "customer financing for auto repair shops",
@@ -330,7 +330,7 @@ export const industries: Industry[] = [
     name: "Landscaping & Outdoor Living",
     audience: "landscape and outdoor living contractors",
     h1: "Customer financing for landscaping and outdoor living companies",
-    metaTitle: "Customer Financing for Landscaping Companies | GCS Funding",
+    metaTitle: "Customer Financing for Landscaping Companies | Larkstone Funding",
     metaDescription:
       "Finance outdoor kitchens, hardscape, irrigation, and full landscape builds. Up to $100,000, approvals down to 500 FICO in seconds, paid to you in 24 hours.",
     targetKeyword: "customer financing for landscaping companies",

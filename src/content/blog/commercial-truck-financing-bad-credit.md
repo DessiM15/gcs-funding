@@ -1,6 +1,6 @@
 ---
 title: "How to finance a commercial truck with bad credit"
-metaTitle: "Commercial Truck Financing With Bad Credit | GCS Funding"
+metaTitle: "Commercial Truck Financing With Bad Credit | Larkstone Funding"
 description: "Bankruptcies, tax liens, judgments, repossessions, and slow pays do not automatically end a truck deal. Here is what second-chance equipment financing actually requires."
 date: "2026-04-08"
 targetKeyword: "commercial truck financing bad credit"

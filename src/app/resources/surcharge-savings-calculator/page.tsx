@@ -7,9 +7,9 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Credit Card Surcharge Savings Calculator | GCS Funding",
+  title: "Credit Card Surcharge Savings Calculator | Larkstone Funding",
   description:
-    "Estimate what credit card processing costs your business each year, and how much a compliant surcharge program would recover. Free calculator from GCS Funding.",
+    "Estimate what credit card processing costs your business each year, and how much a compliant surcharge program would recover. Free calculator from Larkstone Funding.",
   path: "/resources/surcharge-savings-calculator",
 });
 

@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Terms of Use | GCS Funding",
+  title: "Terms of Use | Larkstone Funding",
   description:
-    "The terms that govern your use of gcsfunding.com, including the scope of information provided and the limits of what appears on this site.",
+    "The terms that govern your use of the Larkstone Funding website, including the scope of information provided and the limits of what appears on this site.",
   path: "/terms-of-use",
 });
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage eyebrow="Legal" title="Terms of Use" updated="August 2026">
       <p>
-        By using gcsfunding.com you agree to these terms. If you do not agree,
+        By using the Larkstone Funding website you agree to these terms. If you do not agree,
         please do not use the site.
       </p>
 

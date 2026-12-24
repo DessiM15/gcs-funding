@@ -42,7 +42,7 @@ export function StickyCta() {
         {site.showPhoneInHeader ? (
           <a
             href={`tel:${site.phoneRaw}`}
-            aria-label={`Call GCS Funding on ${site.phone}`}
+            aria-label={`Call Larkstone Funding on ${site.phone}`}
             className={buttonClass({
               variant: "outlineLight",
               size: "lg",

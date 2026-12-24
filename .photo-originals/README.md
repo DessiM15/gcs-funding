@@ -19,5 +19,5 @@ magick <original> \
   public/photos/<name>
 ```
 
-To re-grade, or to fold Scott's own project photography into the same look, run
+To re-grade, or to fold a client's own project photography into the same look, run
 that command against the new source and drop the result into `public/photos/`.

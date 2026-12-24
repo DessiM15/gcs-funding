@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Accessibility | GCS Funding",
+  title: "Accessibility | Larkstone Funding",
   description:
-    "How gcsfunding.com is built for accessibility, the standards we target, and how to tell us if something on the site does not work for you.",
+    "How the Larkstone Funding website is built for accessibility, the standards we target, and how to tell us if something on the site does not work for you.",
   path: "/accessibility",
 });
 

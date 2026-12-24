@@ -1,9 +1,8 @@
 /**
  * Service definitions.
  *
- * Every factual claim (amounts, terms, FICO floors, turnaround times) is taken
- * from the live gcsfunding.com pages. The headline, metaTitle, and intro copy
- * are written around the keyword each page is built to rank for.
+ * The amounts, terms, FICO floors, and turnaround times are sample figures for
+ * the demo. The headline, metaTitle, and intro copy are written around the keyword each page is built to rank for.
  */
 
 export type Service = {
@@ -39,13 +38,13 @@ export const services: Service[] = [
     leadPath: "partner",
     nav: "Consumer Financing",
     h1: "Let your customers say yes to the full job",
-    metaTitle: "Customer Financing for Businesses | GCS Funding Houston",
+    metaTitle: "Customer Financing for Businesses | Larkstone Funding Houston",
     metaDescription:
       "Offer your customers instant financing from $500 to $100,000 with one soft-pull application, approvals down to a 500 FICO, and funding in 24 hours. Houston-based, 20+ lenders.",
     targetKeyword: "customer financing for businesses",
     eyebrow: "Point-of-sale consumer financing",
     intro:
-      "The fastest way to grow revenue is not finding more customers. It is closing the ones already standing in front of you. GCS Funding puts a single application in front of your buyer, soft-pulls their credit, and returns live offers from more than 20 lenders in about ten seconds, so the conversation moves from \"I cannot afford that today\" to \"which payment works best.\"",
+      "The fastest way to grow revenue is not finding more customers. It is closing the ones already standing in front of you. Larkstone Funding puts a single application in front of your buyer, soft-pulls their credit, and returns live offers from more than 20 lenders in about ten seconds, so the conversation moves from \"I cannot afford that today\" to \"which payment works best.\"",
     highlights: [
       { label: "Loan amounts", value: "$500 – $100,000" },
       { label: "Approvals down to", value: "500 FICO" },
@@ -111,9 +110,9 @@ export const services: Service[] = [
     leadPath: "capital",
     nav: "Business Line of Credit",
     h1: "A business line of credit that is there before you need it",
-    metaTitle: "Business Line of Credit in Houston, TX | GCS Funding",
+    metaTitle: "Business Line of Credit in Houston, TX | Larkstone Funding",
     metaDescription:
-      "Revolving business lines of credit up to $300K with approvals in as fast as 20 minutes. No opening, maintenance, prepayment, or closure fees. Serving Houston-area businesses since 2003.",
+      "Revolving business lines of credit up to $300K with approvals in as fast as 20 minutes. No opening, maintenance, prepayment, or closure fees. Serving Houston-area businesses since 2005.",
     targetKeyword: "business line of credit Houston",
     eyebrow: "Revolving working capital",
     intro:
@@ -178,13 +177,13 @@ export const services: Service[] = [
     leadPath: "capital",
     nav: "Equipment & Truck Financing",
     h1: "Equipment and commercial truck financing, including credit others decline",
-    metaTitle: "Equipment & Commercial Truck Financing | GCS Funding TX",
+    metaTitle: "Equipment & Commercial Truck Financing | Larkstone Funding TX",
     metaDescription:
       "Finance long haul trucks, day cabs, trailers, vocational trucks, construction and agriculture equipment. Approvals in 3-4 hours. Second-chance programs for challenged credit.",
     targetKeyword: "commercial truck financing Texas",
     eyebrow: "Hard asset lending",
     intro:
-      "GCS Funding is a national direct funding source with more than twenty years financing hard assets. We fund long haul trucks, long haul trailers, day cabs, vocational trucks, construction equipment, and agriculture equipment, for everyone from a first-truck startup to a large fleet. And we built programs specifically for the applicants other lenders stop reading after the credit report.",
+      "Larkstone Funding is a national direct funding source with more than twenty years financing hard assets. We fund long haul trucks, long haul trailers, day cabs, vocational trucks, construction equipment, and agriculture equipment, for everyone from a first-truck startup to a large fleet. And we built programs specifically for the applicants other lenders stop reading after the credit report.",
     highlights: [
       { label: "Approval turnaround", value: "3 – 4 hours" },
       { label: "Equipment condition", value: "New or used" },
@@ -238,13 +237,13 @@ export const services: Service[] = [
     leadPath: "processing",
     nav: "Card Processing & Surcharge",
     h1: "Keep 100% of your published prices",
-    metaTitle: "Credit Card Surcharge Program Houston | GCS Funding",
+    metaTitle: "Credit Card Surcharge Program Houston | Larkstone Funding",
     metaDescription:
       "A compliant credit card surcharge program that recoups processing costs so you keep 100% of every sale. PCI-compliant terminals, federal and state compliant, high-risk merchants welcome.",
     targetKeyword: "credit card surcharge program Houston",
     eyebrow: "Compliant surcharge processing",
     intro:
-      "For decades merchants absorbed card fees as a cost of doing business. A compliant surcharge program moves that cost to the cardholder who chose to pay by credit, which means the full amount of the sale reaches your account. GCS Funding has been in payments since 2003 and has more than 5,000 merchants processing on our platforms.",
+      "For decades merchants absorbed card fees as a cost of doing business. A compliant surcharge program moves that cost to the cardholder who chose to pay by credit, which means the full amount of the sale reaches your account. Larkstone Funding has been in payments since 2005 and has more than 5,000 merchants processing on our platforms.",
     highlights: [
       { label: "Program fee", value: "3.5% to the cardholder" },
       { label: "You receive", value: "100% of the sale" },
@@ -298,7 +297,7 @@ export const services: Service[] = [
     leadPath: "capital",
     nav: "Personal Loans",
     h1: "Personal loans for whatever life brings your way",
-    metaTitle: "Personal Loans in Houston, TX | GCS Funding",
+    metaTitle: "Personal Loans in Houston, TX | Larkstone Funding",
     metaDescription:
       "Compare personal loan offers from up to 20 lenders with no impact to your credit score. Fixed rates, 1-5 year terms, no prepayment penalties, funds in as little as one day.",
     targetKeyword: "personal loans Houston",

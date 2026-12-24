@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Privacy Policy | GCS Funding",
+  title: "Privacy Policy | Larkstone Funding",
   description:
-    "How GCS Funding collects, uses, and protects the information you submit through gcsfunding.com, including your rights under Texas and California privacy law.",
+    "How Larkstone Funding collects, uses, and protects the information you submit through the Larkstone Funding website, including your rights under Texas and California privacy law.",
   path: "/privacy-policy",
 });
 
@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage eyebrow="Legal" title="Privacy Policy" updated="August 2026">
       <p>
         This policy explains what {site.legalName} collects when you use
-        gcsfunding.com, why we collect it, and what control you have over it.
+        the Larkstone Funding website, why we collect it, and what control you have over it.
       </p>
 
       <h2>What we collect</h2>

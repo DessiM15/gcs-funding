@@ -3,9 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Cookie Policy | GCS Funding",
+  title: "Cookie Policy | Larkstone Funding",
   description:
-    "What gcsfunding.com stores in your browser, why, and how to control it. We do not use advertising or cross-site tracking cookies.",
+    "What the Larkstone Funding website stores in your browser, why, and how to control it. We do not use advertising or cross-site tracking cookies.",
   path: "/cookie-policy",
 });
 

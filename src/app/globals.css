@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 /*
- * GCS Funding — industrial editorial.
+ * Larkstone Funding demo: industrial editorial.
  *
  * Near-black ground, steel greys, and a single green accent lifted from the
  * logo. No gradients on type, no soft pastel washes: contrast, hairlines, and
  * scale do the work instead.
  */
 @theme {
-  /* Logo values, reserved for the mark itself. */
-  --color-logo-green: #8cc63f;
-  --color-logo-blue: #29abe2;
+  /* Mark colours: the accent green plus the cool steel of the dark ground. */
+  --color-logo-green: #8bd147;
+  --color-logo-blue: #b3bac4;
 
   /* Ground */
   --color-void: #08090b;

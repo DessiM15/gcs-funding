@@ -86,7 +86,7 @@ function ResultCard({
  *
  * Models what a merchant currently pays in processing versus a compliant
  * surcharge program where the cardholder covers the fee. Uses the 3.5% program
- * fee GCS actually runs, and assumes a share of volume is credit rather than
+ * fee Larkstone actually runs, and assumes a share of volume is credit rather than
  * debit, since debit is not surchargeable.
  */
 export function SurchargeCalculator() {

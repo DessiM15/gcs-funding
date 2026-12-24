@@ -3,7 +3,7 @@ import { SITE_URL, site } from "@/lib/site";
 /**
  * JSON-LD builders.
  *
- * Structured data is how Google resolves "GCS Funding" from a string into an
+ * Structured data is how Google resolves "Larkstone Funding" from a string into an
  * entity it can attach a location, a service list, and a person to. It also
  * powers FAQ and breadcrumb rich results. Every page emits at least a
  * breadcrumb; money pages add Service and FAQPage.
@@ -11,7 +11,7 @@ import { SITE_URL, site } from "@/lib/site";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const PERSON_ID = `${SITE_URL}/about#scott-reed`;
+export const PERSON_ID = `${SITE_URL}/about#${site.founder.slug}`;
 
 export function organizationSchema() {
   return {
@@ -25,12 +25,12 @@ export function organizationSchema() {
     foundingDate: String(site.founded),
     slogan: site.tagline,
     description:
-      "GCS Funding is a national direct funding source based in Cypress, Texas, providing point-of-sale customer financing, business lines of credit, equipment and commercial truck financing, personal loans, and compliant credit card surcharge processing.",
+      "Larkstone Funding is a national direct funding source based in Cypress, Texas, providing point-of-sale customer financing, business lines of credit, equipment and commercial truck financing, personal loans, and compliant credit card surcharge processing.",
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/brand/gcs-logo.png`,
+      url: `${SITE_URL}/icon.svg`,
     },
-    image: `${SITE_URL}/brand/gcs-logo.png`,
+    image: `${SITE_URL}/icon.svg`,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -55,7 +55,6 @@ export function organizationSchema() {
       geoRadius: "80000",
     },
     priceRange: "$$",
-    sameAs: [site.social.facebook],
     founder: { "@id": PERSON_ID },
   };
 }
@@ -64,9 +63,8 @@ export function personSchema() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: "Scott Reed",
-    // NEEDS_SCOTT: confirm exact title, credentials, and headshot URL.
-    jobTitle: "Founder & Lending Broker",
+    name: site.founder.name,
+    jobTitle: site.founder.title,
     worksFor: { "@id": ORG_ID },
     url: `${SITE_URL}/about`,
     knowsAbout: [

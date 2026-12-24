@@ -62,6 +62,6 @@ Programs that are marketed as one thing but implemented as another are where mer
 
 ## What to do next
 
-If you are processing between $10,000 and $100,000 a month, a surcharge program is usually worth a serious look, and a statement review costs you nothing. We have been in payments since 2003 and have more than 5,000 merchants processing on our platforms, including plenty in verticals other processors would rather not touch.
+If you are processing between $10,000 and $100,000 a month, a surcharge program is usually worth a serious look, and a statement review costs you nothing. We have been in payments since 2005 and have more than 5,000 merchants processing on our platforms, including plenty in verticals other processors would rather not touch.
 
 [Send us a statement](/contact) and we will tell you what it actually says.

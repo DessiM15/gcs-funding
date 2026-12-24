@@ -33,12 +33,12 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "GCS Funding | Business Funding & Customer Financing in Houston, TX",
+    default: "Larkstone Funding | Business Funding & Customer Financing in Houston, TX",
     // Every page supplies its own keyword-led title.
     template: "%s",
   },
   description:
-    "GCS Funding helps Houston-area businesses offer customer financing at the point of sale, and secures lines of credit, equipment financing, and compliant card processing. A national direct funding source since 2003.",
+    "Larkstone Funding helps Houston-area businesses offer customer financing at the point of sale, and secures lines of credit, equipment financing, and compliant card processing. A national direct funding source since 2005.",
   applicationName: site.name,
   authors: [{ name: site.legalName, url: SITE_URL }],
   creator: site.legalName,
@@ -48,12 +48,9 @@ export const metadata: Metadata = {
    * browsers turning the number into a tap-to-call link, which on a business
    * whose conversion is a phone call is a straight loss of calls.
    */
-  icons: { icon: "/icon.svg", apple: "/brand/gcs-logo.png" },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  icons: { icon: "/icon.svg" },
+  // Demo site for a made-up business: keep it out of search engines.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

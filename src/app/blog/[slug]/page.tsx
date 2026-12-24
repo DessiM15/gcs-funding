@@ -112,7 +112,7 @@ export default async function PostPage({
               <div className="grid gap-14 lg:grid-cols-[30rem_1fr] lg:gap-24">
                 <Heading
                   label="Keep reading"
-                  title="More from GCS Funding"
+                  title="More from Larkstone Funding"
                   className="lg:sticky lg:top-32 lg:self-start"
                 />
                 <LinkList

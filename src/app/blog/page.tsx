@@ -10,9 +10,9 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Business Funding Insights & Guides | GCS Funding",
+  title: "Business Funding Insights & Guides | Larkstone Funding",
   description:
-    "Plain-English guides to customer financing, credit card surcharging, business lines of credit, and equipment funding, written by a Houston lending broker since 2003.",
+    "Plain-English guides to customer financing, credit card surcharging, business lines of credit, and equipment funding, written by a Houston lending broker since 2005.",
   path: "/blog",
 });
 

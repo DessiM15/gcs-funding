@@ -31,10 +31,9 @@ export function SiteFooter() {
             </p>
 
             {/*
-              NAP block. These values must match the Google Business Profile and
-              every citation exactly. The phone sits here rather than in the
-              header per client direction — present so Google can verify the
-              entity, not promoted as a contact path.
+              Contact block. The phone sits here rather than in the header, so
+              it is present without being promoted as a contact path. All of
+              these details are placeholders for the demo.
             */}
             <address className="mt-10 space-y-4 not-italic text-mist">
               <span className="flex items-start gap-4">
@@ -57,9 +56,7 @@ export function SiteFooter() {
 
             <a
               href={site.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GCS Funding on Facebook"
+              aria-label="Facebook (demo link, goes nowhere)"
               className="mt-9 inline-flex h-11 w-11 items-center justify-center border border-white/20 text-mist transition-colors hover:border-accent hover:text-accent"
             >
               <FacebookIcon className="h-4 w-4" />
@@ -105,13 +102,26 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <p className="max-w-4xl pb-14 text-[0.7rem] leading-relaxed text-steel/70">
-          GCS Funding, LLC is a lending and payment services broker. All financing
+        <p className="max-w-4xl pb-10 text-[0.7rem] leading-relaxed text-steel/70">
+          Larkstone Funding, LLC is a lending and payment services broker. All financing
           is subject to credit approval and lender underwriting criteria. Rates,
           terms, approval amounts, and funding times vary by applicant, lender, and
           program, and the figures shown are examples rather than an offer or
           commitment to lend. Surcharge program availability and permitted amounts
           are governed by applicable federal law, state law, and card brand rules.
+        </p>
+
+        <p className="border-t border-white/10 py-6 text-[0.7rem] leading-relaxed text-steel">
+          Demo website designed by{" "}
+          <a
+            href="https://smartscaleagent.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-mist underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            Smart Scale
+          </a>
+          . Larkstone Funding is not a real business.
         </p>
       </Container>
     </footer>

@@ -22,9 +22,9 @@ import { buildMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Offer Customer Financing to Your Customers | GCS Funding Partners",
+  title: "Offer Customer Financing to Your Customers | Larkstone Funding Partners",
   description:
-    "Join the GCS Funding partner program and offer financing at the point of sale. One application, 20+ lenders, approvals down to 500 FICO, paid to your business in 24 hours.",
+    "Join the Larkstone Funding partner program and offer financing at the point of sale. One application, 20+ lenders, approvals down to 500 FICO, paid to your business in 24 hours.",
   path: "/partners",
 });
 

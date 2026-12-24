@@ -6,9 +6,9 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Areas We Serve | Houston-Area Business Funding | GCS Funding",
+  title: "Areas We Serve | Houston-Area Business Funding | Larkstone Funding",
   description:
-    "GCS Funding serves businesses across the Houston metro from Cypress, Texas, with point-of-sale customer financing, business lines of credit, equipment financing, and compliant card processing.",
+    "Larkstone Funding serves businesses across the Houston metro from Cypress, Texas, with point-of-sale customer financing, business lines of credit, equipment financing, and compliant card processing.",
   path: "/locations",
 });
 
@@ -27,7 +27,7 @@ export default function LocationsPage() {
         trail={trail}
         label="Greater Houston"
         title="Where we work"
-        intro="GCS Funding has operated out of Cypress, Texas since 2003. We work with businesses throughout the Houston metro and nationally, and the pages below cover what funding looks like in the markets closest to us."
+        intro="Larkstone Funding has operated out of Cypress, Texas since 2005. We work with businesses throughout the Houston metro and nationally, and the pages below cover what funding looks like in the markets closest to us."
         photo={photos.houstonNight}
       />
 

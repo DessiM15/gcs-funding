@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Resources & Calculators | GCS Funding",
+  title: "Resources & Calculators | Larkstone Funding",
   description:
     "Free calculators and plain-English guides on customer financing, credit card surcharging, business lines of credit, and equipment funding for Houston-area businesses.",
   path: "/resources",

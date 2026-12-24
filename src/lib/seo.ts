@@ -9,11 +9,11 @@ export function buildMetadata({
   title,
   description,
   path,
-  noIndex = false,
-}: {
+  }: {
   title: string;
   description: string;
   path: string;
+  /** Accepted for compatibility. Every page on the demo is noindex. */
   noIndex?: boolean;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
@@ -22,7 +22,8 @@ export function buildMetadata({
     title,
     description,
     alternates: { canonical: url },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    // The whole demo is non-indexable, whatever the page asks for.
+    robots: { index: false, follow: false },
     openGraph: {
       title,
       description,

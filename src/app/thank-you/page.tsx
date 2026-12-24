@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 // Conversion confirmation, deliberately kept out of the index.
 export const metadata = buildMetadata({
-  title: "Thank you | GCS Funding",
+  title: "Thank you | Larkstone Funding",
   description: "Your request has been received.",
   path: "/thank-you",
   noIndex: true,
@@ -26,9 +26,8 @@ export default function ThankYouPage() {
           <span className="mt-10 block h-0.5 w-28 bg-accent" aria-hidden="true" />
 
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-mist">
-            Your request came through and a confirmation is on its way to your inbox.
-            We will come back to you within one business day with the programs that
-            fit your business.
+            Your request came through. On a live site a confirmation would now be
+            on its way to your inbox. This is a demo, so nothing was sent or saved.
           </p>
 
           <p className="mt-6 text-mist">

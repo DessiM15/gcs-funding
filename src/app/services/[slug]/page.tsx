@@ -160,7 +160,7 @@ export default async function ServicePage({
         <Container>
           <div className="grid gap-14 lg:grid-cols-[30rem_1fr] lg:gap-24">
             <Heading
-              label="Also from GCS"
+              label="Also from Larkstone"
               title="Other ways we can help"
               className="lg:sticky lg:top-32 lg:self-start"
             />

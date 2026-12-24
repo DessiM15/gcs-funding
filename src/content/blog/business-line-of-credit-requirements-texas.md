@@ -1,6 +1,6 @@
 ---
 title: "What you need to qualify for a business line of credit in Texas"
-metaTitle: "Business Line of Credit Requirements in Texas | GCS Funding"
+metaTitle: "Business Line of Credit Requirements in Texas | Larkstone Funding"
 description: "The credit score, time in business, and revenue thresholds that decide a business line of credit approval in Texas, plus what to do if you fall short on one of them."
 date: "2026-02-06"
 targetKeyword: "business line of credit requirements Texas"

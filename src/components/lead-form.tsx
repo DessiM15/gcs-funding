@@ -192,7 +192,7 @@ export function LeadForm({
     } catch {
       track("form_error", { reason: "network", path: values.path || "unset" });
       setFormError(
-        "We could not reach the server. Please try again, or email info@gcsfunding.com.",
+        "We could not reach the server. Please try again, or email hello@larkstonefunding.example.",
       );
     } finally {
       setSubmitting(false);
@@ -390,7 +390,7 @@ export function LeadForm({
                   className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-accent-deep)]"
                 />
                 <span className="text-[0.8rem] leading-relaxed text-ink-soft">
-                  I agree that GCS Funding may contact me about my enquiry using
+                  I agree that Larkstone Funding may contact me about my enquiry using
                   the details above. I understand this is not an application for
                   credit and that all financing is subject to approval.
                 </span>

@@ -2,11 +2,10 @@ import { BrandMark } from "@/components/brand-mark";
 import { cn } from "@/lib/utils";
 
 /**
- * Lockup: the vector diamond plus a set wordmark.
+ * Lockup: the vector stone mark plus a wordmark set in the site's display type.
  *
- * The supplied raster logo has near-black lettering, which disappears on the
- * dark grounds this site uses. Rebuilding the wordmark in type keeps the mark's
- * colour intact, stays crisp at any size, and reads sharper than a PNG.
+ * Setting the wordmark in type rather than an image keeps it crisp at any size
+ * and lets it switch tone for light and dark grounds.
  */
 export function Logo({
   tone = "light",
@@ -21,11 +20,11 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[1.05rem] font-extrabold tracking-[-0.02em]",
+            "font-display text-[1.05rem] font-extrabold tracking-[0.04em]",
             tone === "light" ? "text-white" : "text-ink",
           )}
         >
-          GCS FUNDING
+          LARKSTONE
         </span>
         <span
           className={cn(
@@ -33,7 +32,7 @@ export function Logo({
             tone === "light" ? "text-steel" : "text-ink-soft",
           )}
         >
-          Securing Funding Options
+          Business Funding
         </span>
       </span>
     </span>

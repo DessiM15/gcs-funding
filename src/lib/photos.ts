@@ -1,6 +1,6 @@
 /**
  * Every photograph on the site is referenced through this file, so swapping in
- * Scott's own project photography later is a one-line change per image rather
+ * a client's own project photography later is a one-line change per image rather
  * than a hunt through components. Licensing is recorded in public/photos/CREDITS.md.
  */
 export const photos = {
